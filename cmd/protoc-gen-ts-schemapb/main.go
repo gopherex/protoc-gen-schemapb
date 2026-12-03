@@ -9,15 +9,11 @@ package main
 import (
 	"flag"
 	"fmt"
-	"io"
 	"os"
-	"path"
 
 	"google.golang.org/protobuf/compiler/protogen"
-	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/descriptorpb"
-	"google.golang.org/protobuf/types/pluginpb"
 
+	"github.com/gopherex/protoc-gen-schemapb/internal/frontend"
 	"github.com/gopherex/protoc-gen-schemapb/internal/tsgen"
 )
 
@@ -29,28 +25,6 @@ func main() {
 }
 
 func run() error {
-	in, err := io.ReadAll(os.Stdin)
-	if err != nil {
-		return fmt.Errorf("read request: %w", err)
-	}
-
-	req := &pluginpb.CodeGeneratorRequest{}
-	if err := proto.Unmarshal(in, req); err != nil {
-		return fmt.Errorf("decode request: %w", err)
-	}
-
-	// protogen needs a Go import path for every file; TypeScript protos
-	// rarely declare one, and it plays no part in the TypeScript output.
-	for _, f := range req.GetProtoFile() {
-		if f.GetOptions().GetGoPackage() == "" {
-			if f.Options == nil {
-				f.Options = &descriptorpb.FileOptions{}
-			}
-
-			f.Options.GoPackage = proto.String("schemapb.invalid/" + path.Dir(f.GetName()))
-		}
-	}
-
 	var opts tsgen.Options
 
 	var flags flag.FlagSet
@@ -59,35 +33,19 @@ func run() error {
 	flags.Func("runtime_module", "runtime module", func(v string) error { return opts.Set("runtime_module", v) })
 	flags.Func("target", "ts", func(v string) error { return opts.Set("target", v) })
 
-	plugin, err := protogen.Options{ParamFunc: flags.Set}.New(req)
-	if err != nil {
-		return fmt.Errorf("parse request: %w", err)
-	}
-
-	plugin.SupportedFeatures = uint64(pluginpb.CodeGeneratorResponse_FEATURE_PROTO3_OPTIONAL |
-		pluginpb.CodeGeneratorResponse_FEATURE_SUPPORTS_EDITIONS)
-	plugin.SupportedEditionsMinimum = descriptorpb.Edition_EDITION_PROTO2
-	plugin.SupportedEditionsMaximum = descriptorpb.Edition_EDITION_2023
-
-	for _, f := range plugin.Files {
-		if !f.Generate {
-			continue
+	err := frontend.Run(os.Stdin, os.Stdout, protogen.Options{ParamFunc: flags.Set}, func(plugin *protogen.Plugin) error {
+		for _, file := range plugin.Files {
+			if file.Generate {
+				if err := tsgen.GenerateFile(plugin, file, opts); err != nil {
+					return fmt.Errorf("%s: %w", file.Desc.Path(), err)
+				}
+			}
 		}
 
-		if err := tsgen.GenerateFile(plugin, f, opts); err != nil {
-			plugin.Error(fmt.Errorf("%s: %w", f.Desc.Path(), err))
-
-			break
-		}
-	}
-
-	out, err := proto.Marshal(plugin.Response())
+		return nil
+	})
 	if err != nil {
-		return fmt.Errorf("encode response: %w", err)
-	}
-
-	if _, err := os.Stdout.Write(out); err != nil {
-		return fmt.Errorf("write response: %w", err)
+		return fmt.Errorf("run TypeScript generator: %w", err)
 	}
 
 	return nil

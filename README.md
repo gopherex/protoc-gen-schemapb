@@ -1,8 +1,8 @@
 # protoc-gen-schemapb
 
 Validators generated from `.proto` options, on the
-[schemapb](https://github.com/gopherex/schemapb) runtime. Go and TypeScript
-for now.
+[schemapb](https://github.com/gopherex/schemapb) runtime. Go, TypeScript
+and Rust (prost).
 
 - **No vendor lock-in.** The options file and the plugins live here and are
   fetched straight from git (easyp deps, `go install`). No registry, no
@@ -20,9 +20,9 @@ for now.
   the `protoc`/`easyp` run with the field's name. A field named with a CEL
   reserved word (`in`, `namespace`, `const`, ...) is fine: expressions reach
   it by index, `this["in"]`, and test presence with `"in" in this`.
-- **One semantics, two languages.** Both plugins share one frontend and embed
-  the same schema; both runtimes reproduce the same goldens byte for byte
-  (`conformance/`).
+- **One semantics, three languages.** The plugins share one frontend and embed
+  the same schema. The conformance suites compare canonical golden bytes
+  (`conformance/`); Rust uses the proto2/proto3 subset that prost supports.
 - **Errors are data.** A failure is a `schemapb.ValidationResult` proto:
   stable code, path with proto field numbers, typed expected/actual, schema
   identity. A client holding only the proto files can read it, and translate
@@ -73,6 +73,46 @@ of their repositories.
 `protoc-gen-ts-schemapb` parameters, as `protoc-gen-es`: `target=ts|js|dts`
 or a `+` combination (default `ts`), `import_extension=none|js|ts` (default
 `none`); plus `runtime_module=<module>` (default `@gopherex/schemapb`).
+
+### Rust with prost
+
+```sh
+go install github.com/gopherex/protoc-gen-schemapb/cmd/protoc-gen-rust-schemapb@v0.1.5
+```
+
+Add the plugin alongside `prost` and `prost-crate` in the same EasyP
+configuration and use the same output directory:
+
+```yaml
+- name: rust-schemapb
+  out: gen
+```
+
+The plugin takes no options. It emits `acme/v1/acme.v1.schemapb.rs` for
+package `acme.v1`, next to `acme.v1.rs`, using prost's default directory
+layout. Include each sidecar once in the crate that owns the prost types:
+
+```rust
+include!("gen/acme/v1/acme.v1.schemapb.rs");
+```
+
+Use `schemapb = { git = "https://github.com/gopherex/schemapb", tag = "v1.13.4", features = ["prost"] }`
+and expose `fn descriptor_pool() -> &'static prost_reflect::DescriptorPool`
+at the crate root, populated with the same descriptors and their imports.
+No `build.rs`, Serde derives, or additional copies of message types are
+needed. Do not run this plugin with `with_imports` for types supplied by
+another crate. It supports proto2 and proto3. A selected Edition file is
+an error because prost 0.14 cannot generate its types. Unselected Edition
+descriptors are not emitted or rejected by this plugin.
+
+With `use schemapb::Validate;`, call `value.validate()` for `Result<Report, Invalid>`,
+`value.validation_result()` to obtain the canonical protobuf `ValidationResult`
+(including warnings, field numbers and schema identity), or `value.resolved()`
+for a new, completed prost message. The input is unchanged if resolution fails.
+
+Run `make configure-rust test-rust` after installing the pinned EasyP binary
+(`make configure` installs it). `make bench-rust` measures `UserId` and
+`User` validation without charging first-use compilation to each call.
 
 ## Write rules
 

@@ -1,0 +1,14 @@
+syntax = "proto2";
+
+package conformance.v1;
+
+import "schemapb/options/v1/options.proto";
+
+option go_package = "github.com/gopherex/protoc-gen-schemapb/conformance/gen/go/conformance/v1;conformancev1";
+
+message Presence {
+  optional string value = 1 [
+    default = "proto-default",
+    (schemapb.options.v1.field) = {string: {default: "schema-default", min_len: 1}}
+  ];
+}

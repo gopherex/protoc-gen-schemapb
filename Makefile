@@ -27,10 +27,14 @@ EASYP_VERSION          := v0.16.6
 PROTOC_GEN_GO_VERSION  := v1.36.11
 GOLANGCI_LINT_VERSION  := v2.6.2
 YARN_BOOTSTRAP_VERSION := 1.22.22
+PROST_PLUGIN_VERSION   := 0.5.0
 
 EASYP     := "$(BIN)/easyp"
 YARN      := "$(BIN)/yarn"
 DESC      := $(BUILD)/descriptors.binpb
+RUST_OUT  := $(BUILD)/rust
+PROST_BIN := $(TOOLS)/prost/bin
+RUST_PROTO = $(filter-out conformance/edition/v1/edition.proto,$(CONF_PROTO)) $(TS_ONLY_PROTO) conformance/v1/user_id.proto conformance/v1/presence.proto
 PROTOCGEN := go run ./internal/tools/protocgen -set $(DESC)
 CONF_PROTO := conformance/v1/conformance.proto conformance/v1/kinds.proto conformance/v1/envelope.proto conformance/v1/reserved.proto \
   conformance/other/v1/other.proto conformance/edition/v1/edition.proto
@@ -60,9 +64,10 @@ configure: ## Fetch all pinned tools into ./bin and install the TS harness
 	echo "✓ configure done — tools in $(BIN)"
 
 .PHONY: build
-build: ## Build bin/protoc-gen-go-schemapb and bin/protoc-gen-ts-schemapb
+build: ## Build the Go, TypeScript and Rust schemapb plugins
 	go build -o "$(BIN)/protoc-gen-go-schemapb" ./cmd/protoc-gen-go-schemapb
 	go build -o "$(BIN)/protoc-gen-ts-schemapb" ./cmd/protoc-gen-ts-schemapb
+	go build -o "$(BIN)/protoc-gen-rust-schemapb" ./cmd/protoc-gen-rust-schemapb
 
 .PHONY: descriptors
 descriptors: ## Compile every proto into .build/descriptors.binpb
@@ -94,6 +99,28 @@ gen: build descriptors ## Regenerate options Go code and the conformance code
 	  $(CONF_PROTO) schemapb/options/v1/options.proto schemapb/schema.proto schemapb/value.proto schemapb/errors.proto
 	$(PROTOCGEN) -plugin "$(BIN)/protoc-gen-ts-schemapb" -out conformance/ts/genjs \
 	  -opt target=js+dts,import_extension=js $(CONF_PROTO)
+
+.PHONY: configure-rust
+configure-rust: ## Install the two pinned prost code generators into .tools
+	cargo install --locked --root "$(TOOLS)/prost" protoc-gen-prost@$(PROST_PLUGIN_VERSION) protoc-gen-prost-crate@$(PROST_PLUGIN_VERSION)
+
+.PHONY: gen-rust
+gen-rust: build ## Emit real prost types and Rust validators into .build/rust
+	mkdir -p "$(RUST_OUT)"
+	$(EASYP) --config easyp.rust.yaml generate --descriptor_set_out "$(RUST_OUT)/descriptors.binpb" --include_imports
+	go run ./internal/tools/protocgen -set "$(RUST_OUT)/descriptors.binpb" -out "$(RUST_OUT)" \
+	  -plugin "$(PROST_BIN)/protoc-gen-prost" -opt bytes=.,btree_map=.,extern_path=.schemapb=::schemapb::gen::schemapb $(RUST_PROTO)
+	go run ./internal/tools/protocgen -set "$(RUST_OUT)/descriptors.binpb" -out "$(RUST_OUT)" \
+	  -plugin "$(PROST_BIN)/protoc-gen-prost-crate" -opt no_features $(RUST_PROTO)
+	go run ./internal/tools/protocgen -set "$(RUST_OUT)/descriptors.binpb" -out "$(RUST_OUT)" \
+	  -plugin "$(BIN)/protoc-gen-rust-schemapb" $(RUST_PROTO)
+
+.PHONY: test-rust bench-rust
+test-rust: gen-rust ## Run the shared goldens against a generated prost consumer
+	SCHEMAPB_PROST_OUT="$(RUST_OUT)" cargo test --locked --manifest-path conformance/rust/Cargo.toml
+
+bench-rust: gen-rust ## Measure UserId and User validation with Criterion
+	SCHEMAPB_PROST_OUT="$(RUST_OUT)" cargo bench --locked --manifest-path conformance/rust/Cargo.toml --bench validate
 
 .PHONY: golden
 golden: ## Rewrite the conformance goldens from the Go backend (reference)

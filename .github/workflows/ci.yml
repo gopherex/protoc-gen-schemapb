@@ -65,3 +65,25 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: yarn install --immutable && yarn typecheck && yarn test && yarn build
+
+  rust:
+    name: rust prost conformance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Install pinned code generators
+        run: |
+          GOBIN="$PWD/bin" go install "github.com/easyp-tech/easyp/cmd/easyp@${EASYP_VERSION}"
+          make configure-rust
+          rustup target add wasm32-unknown-unknown
+      - run: make test-rust
+        env:
+          RUSTFLAGS: -Dwarnings
+      - name: Compile generated code for wasm
+        env:
+          RUSTFLAGS: -Dwarnings
+        run: SCHEMAPB_PROST_OUT="$PWD/.build/rust" cargo build --locked --lib --target wasm32-unknown-unknown --manifest-path conformance/rust/Cargo.toml

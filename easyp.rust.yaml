@@ -1,0 +1,16 @@
+# prost 0.14 generates proto2/proto3, not Editions.
+deps:
+  - github.com/gopherex/schemapb@v1.9.7
+generate:
+  inputs:
+    - directory: schemapb
+    - directory:
+        path: conformance/v1
+        root: conformance/proto
+    - directory:
+        path: conformance/other
+        root: conformance/proto
+    - directory:
+        path: conformance/names
+        root: conformance/proto
+  plugins: []

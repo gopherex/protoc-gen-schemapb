@@ -13,3 +13,4 @@ go.work.sum
 /ts/dist/
 /ts/.yarn/*
 !/ts/.yarn/releases/
+/conformance/rust/target/
