@@ -38,7 +38,7 @@ func TestGeneratePackage(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		if err := rustgen.Generate(p); err != nil {
+		if err := rustgen.Generate(p, rustgen.Options{}); err != nil {
 			t.Fatal(err)
 		}
 
@@ -89,7 +89,7 @@ func TestRejectsEditions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	err = rustgen.Generate(p)
+	err = rustgen.Generate(p, rustgen.Options{})
 	if err == nil || !strings.Contains(err.Error(), "edition.proto") || !strings.Contains(err.Error(), "prost 0.14") {
 		t.Fatalf("expected a prost Edition diagnostic, got %v", err)
 	}
@@ -109,7 +109,7 @@ func TestIgnoresUnselectedEditionFile(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if err := rustgen.Generate(p); err != nil {
+	if err := rustgen.Generate(p, rustgen.Options{}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -138,8 +138,61 @@ func TestInvalidConstraintsFailGeneration(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	err = rustgen.Generate(p)
+	err = rustgen.Generate(p, rustgen.Options{})
 	if err == nil || !strings.Contains(err.Error(), "Record.value") || !strings.Contains(err.Error(), "required needs field presence") {
 		t.Fatalf("expected invalid required option to fail generation: %v", err)
+	}
+}
+
+func TestAggregateContainsOnlyEmittedCompanions(t *testing.T) {
+	t.Parallel()
+
+	first := file("first.proto", "First", "Inner")
+	last := file("last.proto", "Last", "Inner")
+	last.Package = proto.String("zeta.v1")
+	empty := file("empty.proto", "Unused", "Inner")
+	empty.Package = proto.String("empty.v1")
+	empty.MessageType = nil
+
+	p, err := protogen.Options{}.New(&pluginpb.CodeGeneratorRequest{
+		FileToGenerate: []string{last.GetName(), empty.GetName(), first.GetName()},
+		ProtoFile:      []*descriptorpb.FileDescriptorProto{last, empty, first},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var opts rustgen.Options
+	if err := opts.SetAggregate("schemapb.rs"); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := rustgen.Generate(p, opts); err != nil {
+		t.Fatal(err)
+	}
+
+	files := p.Response().GetFile()
+	if len(files) != 3 || files[2].GetName() != "schemapb.rs" {
+		t.Fatalf("expected two companions and the aggregate: %v", files)
+	}
+
+	_, includes, _ := strings.Cut(files[2].GetContent(), "\n")
+	if want := "include!(\"r#type/v1/type.v1.schemapb.rs\");\ninclude!(\"zeta/v1/zeta.v1.schemapb.rs\");\n"; includes != want {
+		t.Fatalf("unexpected aggregate includes:\n%s", includes)
+	}
+}
+
+func TestAggregateFilename(t *testing.T) {
+	t.Parallel()
+
+	for _, name := range []string{"", "../outside.rs", "sub\\outside.rs", "/outside.rs", "out.txt", "mod.rs", "_.rs", "_.schemapb.rs"} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			var opts rustgen.Options
+			if err := opts.SetAggregate(name); err == nil {
+				t.Fatalf("accepted invalid filename %q", name)
+			}
+		})
 	}
 }

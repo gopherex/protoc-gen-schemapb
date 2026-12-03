@@ -113,7 +113,7 @@ gen-rust: build ## Emit real prost types and Rust validators into .build/rust
 	go run ./internal/tools/protocgen -set "$(RUST_OUT)/descriptors.binpb" -out "$(RUST_OUT)" \
 	  -plugin "$(PROST_BIN)/protoc-gen-prost-crate" -opt no_features $(RUST_PROTO)
 	go run ./internal/tools/protocgen -set "$(RUST_OUT)/descriptors.binpb" -out "$(RUST_OUT)" \
-	  -plugin "$(BIN)/protoc-gen-rust-schemapb" $(RUST_PROTO)
+	  -plugin "$(BIN)/protoc-gen-rust-schemapb" -opt aggregate=schemapb.rs $(RUST_PROTO)
 
 .PHONY: test-rust bench-rust
 test-rust: gen-rust ## Run the shared goldens against a generated prost consumer

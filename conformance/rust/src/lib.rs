@@ -1,18 +1,7 @@
 //! Consumer fixture: prost types and validators are generated before Cargo runs.
 
 include!(concat!(env!("SCHEMAPB_PROST_OUT"), "/mod.rs"));
-include!(concat!(
-    env!("SCHEMAPB_PROST_OUT"),
-    "/conformance/v1/conformance.v1.schemapb.rs"
-));
-include!(concat!(
-    env!("SCHEMAPB_PROST_OUT"),
-    "/conformance/other/v1/conformance.other.v1.schemapb.rs"
-));
-include!(concat!(
-    env!("SCHEMAPB_PROST_OUT"),
-    "/conformance/names/v1/conformance.names.v1.schemapb.rs"
-));
+include!(concat!(env!("SCHEMAPB_PROST_OUT"), "/schemapb.rs"));
 
 use std::sync::OnceLock;
 

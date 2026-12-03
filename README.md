@@ -77,7 +77,7 @@ or a `+` combination (default `ts`), `import_extension=none|js|ts` (default
 ### Rust with prost
 
 ```sh
-go install github.com/gopherex/protoc-gen-schemapb/cmd/protoc-gen-rust-schemapb@v0.1.5
+go install github.com/gopherex/protoc-gen-schemapb/cmd/protoc-gen-rust-schemapb@v0.1.6
 ```
 
 Add the plugin alongside `prost` and `prost-crate` in the same EasyP
@@ -86,15 +86,24 @@ configuration and use the same output directory:
 ```yaml
 - name: rust-schemapb
   out: gen
+  opts:
+    aggregate: schemapb.rs
 ```
 
-The plugin takes no options. It emits `acme/v1/acme.v1.schemapb.rs` for
-package `acme.v1`, next to `acme.v1.rs`, using prost's default directory
-layout. Include each sidecar once in the crate that owns the prost types:
+The plugin emits `acme/v1/acme.v1.schemapb.rs` for package `acme.v1`, next
+to `acme.v1.rs`, using prost's default directory layout. The optional
+`aggregate=schemapb.rs` also emits a file at the output root with sorted
+`include!` entries for the companions generated in that run. Use a root
+`.rs` filename reserved for this plugin, not `mod.rs`, `_.rs` or a name
+ending in `.schemapb.rs`. Include the aggregate once in the crate that
+owns the prost types, alongside the prost module tree:
 
 ```rust
-include!("gen/acme/v1/acme.v1.schemapb.rs");
+include!("gen/schemapb.rs");
 ```
+
+Without `aggregate`, only the companion files are emitted, and the crate
+must include them individually.
 
 Use `schemapb = { git = "https://github.com/gopherex/schemapb", tag = "v1.13.4", features = ["prost"] }`
 and expose `fn descriptor_pool() -> &'static prost_reflect::DescriptorPool`

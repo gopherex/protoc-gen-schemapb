@@ -2,6 +2,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
 
@@ -12,7 +13,13 @@ import (
 )
 
 func main() {
-	if err := frontend.Run(os.Stdin, os.Stdout, protogen.Options{}, rustgen.Generate); err != nil {
+	var opts rustgen.Options
+
+	var params flag.FlagSet
+	params.Func("aggregate", "root Rust file that includes every emitted companion", opts.SetAggregate)
+
+	generate := func(p *protogen.Plugin) error { return rustgen.Generate(p, opts) }
+	if err := frontend.Run(os.Stdin, os.Stdout, protogen.Options{ParamFunc: params.Set}, generate); err != nil {
 		fmt.Fprintln(os.Stderr, "protoc-gen-rust-schemapb:", err)
 		os.Exit(1)
 	}
