@@ -275,6 +275,12 @@ make test        # Go tests + TS conformance against the built runtime
 make lint
 ```
 
+Run `go test ./internal/gogen -run '^$' -bench BenchmarkLargeSchema -benchmem`
+for a 256 KiB embedded schema. The Go backend formats declarations and imports
+with `protogen`, then inserts the quoted schema bytes in the canonical chunked
+layout. This keeps long concatenation trees out of `go/printer` without changing
+what is generated.
+
 schemapb is consumed as released: the Go module in `go.mod`, the contract
 protos as an easyp dep, and `@gopherex/schemapb` from GitHub Packages for the
 TypeScript harness (`GITHUB_TOKEN` with `read:packages` in the environment).

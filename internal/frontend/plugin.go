@@ -14,6 +14,25 @@ import (
 // Run invokes a non-Go backend. protogen still needs an import path for each
 // file; the synthetic paths are never emitted by these backends.
 func Run(input io.Reader, output io.Writer, opts protogen.Options, generate func(*protogen.Plugin) error) error {
+	return run(input, output, opts, true, func(plugin *protogen.Plugin) *pluginpb.CodeGeneratorResponse {
+		if err := generate(plugin); err != nil {
+			plugin.Error(err)
+		}
+
+		return plugin.Response()
+	})
+}
+
+// RunGo invokes a Go backend without making up package paths and lets the
+// backend finish the formatted response before it is serialized.
+func RunGo(input io.Reader, output io.Writer, respond func(*protogen.Plugin) *pluginpb.CodeGeneratorResponse) error {
+	return run(input, output, protogen.Options{}, false, respond)
+}
+
+func run(
+	input io.Reader, output io.Writer, opts protogen.Options, syntheticPaths bool,
+	respond func(*protogen.Plugin) *pluginpb.CodeGeneratorResponse,
+) error {
 	raw, err := io.ReadAll(input)
 	if err != nil {
 		return fmt.Errorf("read request: %w", err)
@@ -24,14 +43,8 @@ func Run(input io.Reader, output io.Writer, opts protogen.Options, generate func
 		return fmt.Errorf("decode request: %w", err)
 	}
 
-	for _, f := range req.GetProtoFile() {
-		if f.GetOptions().GetGoPackage() == "" {
-			if f.GetOptions() == nil {
-				f.Options = &descriptorpb.FileOptions{}
-			}
-
-			f.Options.GoPackage = proto.String("schemapb.invalid/" + path.Dir(f.GetName()))
-		}
+	if syntheticPaths {
+		fillGoPaths(req)
 	}
 
 	plugin, err := opts.New(req)
@@ -44,11 +57,7 @@ func Run(input io.Reader, output io.Writer, opts protogen.Options, generate func
 	plugin.SupportedEditionsMinimum = descriptorpb.Edition_EDITION_PROTO2
 	plugin.SupportedEditionsMaximum = descriptorpb.Edition_EDITION_2023
 
-	if err := generate(plugin); err != nil {
-		plugin.Error(err)
-	}
-
-	out, err := proto.Marshal(plugin.Response())
+	out, err := proto.Marshal(respond(plugin))
 	if err != nil {
 		return fmt.Errorf("encode response: %w", err)
 	}
@@ -58,4 +67,16 @@ func Run(input io.Reader, output io.Writer, opts protogen.Options, generate func
 	}
 
 	return nil
+}
+
+func fillGoPaths(req *pluginpb.CodeGeneratorRequest) {
+	for _, f := range req.GetProtoFile() {
+		if f.GetOptions().GetGoPackage() == "" {
+			if f.GetOptions() == nil {
+				f.Options = &descriptorpb.FileOptions{}
+			}
+
+			f.Options.GoPackage = proto.String("schemapb.invalid/" + path.Dir(f.GetName()))
+		}
+	}
 }

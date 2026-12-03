@@ -7,10 +7,12 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/pluginpb"
 
 	"github.com/gopherex/protoc-gen-schemapb/internal/frontend"
 )
@@ -27,9 +29,48 @@ var ErrCollision = errors.New("field collides with a generated method")
 // methods are the names the generated code adds to every message type.
 func methods() []string { return []string{"Validate", "ValidateResult", "Resolve", "SchemaPB"} }
 
-// GenerateFile emits <name>_schemapb.pb.go for file, or nothing when no
-// message of the file gets a validator.
-func GenerateFile(plugin *protogen.Plugin, file *protogen.File) error {
+// Generate formats a skeleton per requested file, then fills in the binary schema literals.
+func Generate(plugin *protogen.Plugin) *pluginpb.CodeGeneratorResponse {
+	front := frontend.New(plugin)
+	schemas := make(map[string][]byte)
+
+	for _, file := range plugin.Files {
+		if !file.Generate {
+			continue
+		}
+
+		if err := generateFile(plugin, file, front, schemas); err != nil {
+			plugin.Error(fmt.Errorf("%s: %w", file.Desc.Path(), err))
+			return plugin.Response()
+		}
+	}
+
+	response := plugin.Response()
+	if response.GetError() != "" {
+		return response
+	}
+
+	var expanded int
+
+	for _, file := range response.GetFile() {
+		if strings.HasSuffix(file.GetName(), ".go") {
+			content, count := expandSchemas(file.GetContent(), schemas)
+			file.Content = proto.String(content)
+			expanded += count
+		}
+	}
+
+	if expanded != len(schemas) {
+		response.Error = proto.String(fmt.Sprintf("gogen: expanded %d of %d schemas", expanded, len(schemas)))
+		response.File = nil
+	}
+
+	return response
+}
+
+func generateFile(
+	plugin *protogen.Plugin, file *protogen.File, front frontend.Frontend, schemas map[string][]byte,
+) error {
 	messages := collect(file.Messages)
 	if len(messages) == 0 {
 		return nil
@@ -44,10 +85,8 @@ func GenerateFile(plugin *protogen.Plugin, file *protogen.File) error {
 	g.P("// Compile-time assertion that this code is compatible with the runtime.")
 	g.P("const _ = ", protomsgPkg.Ident("SupportPackageIsVersion1"))
 
-	fe := frontend.New(plugin)
-
 	for _, msg := range messages {
-		if err := message(g, fe, msg); err != nil {
+		if err := message(g, front, msg, schemas); err != nil {
 			return err
 		}
 	}
@@ -69,7 +108,9 @@ func collect(messages []*protogen.Message) []*protogen.Message {
 	return out
 }
 
-func message(g *protogen.GeneratedFile, front frontend.Frontend, msg *protogen.Message) error {
+func message(
+	g *protogen.GeneratedFile, front frontend.Frontend, msg *protogen.Message, schemas map[string][]byte,
+) error {
 	for _, field := range msg.Fields {
 		if slices.Contains(methods(), field.GoName) {
 			return fmt.Errorf("%w: %s.%s (%s)", ErrCollision, msg.Desc.FullName(), field.Desc.Name(), field.GoName)
@@ -86,6 +127,11 @@ func message(g *protogen.GeneratedFile, front frontend.Frontend, msg *protogen.M
 		return fmt.Errorf("gogen: encode schema of %s: %w", msg.Desc.FullName(), err)
 	}
 
+	// Go import paths and other descriptor text are UTF-8. An invalid byte
+	// makes this string token distinct from every generated non-schema string.
+	marker := strconv.Quote("\xffschemapb:" + strconv.Itoa(len(schemas)))
+	schemas[marker] = raw
+
 	name := msg.GoIdent.GoName
 	validator := "_" + name + "_schemapb"
 	result := g.QualifiedGoIdent(schemapbPkg.Ident("ValidationResult"))
@@ -97,9 +143,9 @@ func message(g *protogen.GeneratedFile, front frontend.Frontend, msg *protogen.M
 	g.P("var ", validator, " = ", syncPkg.Ident("OnceValue"), "(func() *", protomsgPkg.Ident("Validator"), " {")
 
 	if len(built.AnyTypes) == 0 {
-		g.P("return ", protomsgPkg.Ident("New"), "(", literal(raw), ")")
+		g.P("return ", protomsgPkg.Ident("New"), "(", marker, ")")
 	} else {
-		g.P("return ", protomsgPkg.Ident("New"), "(", literal(raw), ",")
+		g.P("return ", protomsgPkg.Ident("New"), "(", marker, ",")
 		g.P(protomsgPkg.Ident("WithAnyTypes"), "(")
 
 		for _, t := range built.AnyTypes {
@@ -127,23 +173,4 @@ func message(g *protogen.GeneratedFile, front frontend.Frontend, msg *protogen.M
 	g.P("func (*", name, ") SchemaPB() *", schemaType, " { return ", validator, "().Schema() }")
 
 	return nil
-}
-
-// literal renders raw as a Go string expression, split for readability.
-func literal(raw []byte) string {
-	const chunk = 48
-
-	var parts []string
-
-	for len(raw) > 0 {
-		n := min(chunk, len(raw))
-		parts = append(parts, fmt.Sprintf("%q", raw[:n]))
-		raw = raw[n:]
-	}
-
-	if len(parts) == 0 {
-		return `""`
-	}
-
-	return strings.Join(parts, " +\n\t")
 }
