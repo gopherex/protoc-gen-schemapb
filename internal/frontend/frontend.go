@@ -207,13 +207,8 @@ func (b *builder) field(field *protogen.Field) (*schemapb.Schema_Field, error) {
 		out = proto.CloneOf(opt)
 	}
 
-	if out.GetName() != "" {
-		return nil, invalid(desc, "name is derived from the proto field and must not be set")
-	}
-
-	if out.GetRequired() && !desc.HasPresence() {
-		return nil, invalid(desc, "required needs field presence (optional, message or oneof member); "+
-			"an implicit-presence, repeated or map field is always present — use a constraint instead")
+	if err := checkFieldOptions(desc, out); err != nil {
+		return nil, err
 	}
 
 	out.Name = string(desc.Name())
@@ -490,6 +485,47 @@ func (b *builder) messageKind(field *protogen.Field, out *schemapb.Schema_Field)
 	}
 
 	return merge(field.Desc, out, derived)
+}
+
+func checkFieldOptions(desc protoreflect.FieldDescriptor, out *schemapb.Schema_Field) error {
+	if out.MaskOf != nil {
+		if err := checkFieldMask(desc, out.GetMaskOf()); err != nil {
+			return err
+		}
+	}
+
+	if out.GetName() != "" {
+		return invalid(desc, "name is derived from the proto field and must not be set")
+	}
+
+	if oneof := desc.ContainingOneof(); out.GetRequired() && oneof != nil && !oneof.IsSynthetic() {
+		return invalid(desc, "a oneof member cannot be required; use (schemapb.options.v1.oneof) = {required: true}")
+	}
+
+	if out.GetRequired() && !desc.HasPresence() {
+		return invalid(desc, "required needs field presence (optional, message or oneof member); "+
+			"an implicit-presence, repeated or map field is always present — use a constraint instead")
+	}
+
+	return nil
+}
+
+func checkFieldMask(desc protoreflect.FieldDescriptor, targetName string) error {
+	if desc.IsList() || desc.IsMap() || desc.Message() == nil || desc.Message().FullName() != "google.protobuf.FieldMask" {
+		return invalid(desc, "mask_of requires a singular google.protobuf.FieldMask")
+	}
+
+	if oneof := desc.ContainingOneof(); oneof != nil && !oneof.IsSynthetic() {
+		return invalid(desc, "a field mask must not be a oneof member")
+	}
+
+	target := desc.ContainingMessage().Fields().ByName(protoreflect.Name(targetName))
+	if target == nil || target.IsList() || target.IsMap() || target.Message() == nil ||
+		strings.HasPrefix(string(target.Message().FullName()), "google.protobuf.") {
+		return invalid(desc, "mask_of must name a singular sibling resource message")
+	}
+
+	return nil
 }
 
 // anyKind is a union on "@type" over the allowed types (AnyOptions), or

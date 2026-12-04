@@ -77,7 +77,7 @@ or a `+` combination (default `ts`), `import_extension=none|js|ts` (default
 ### Rust with prost
 
 ```sh
-go install github.com/gopherex/protoc-gen-schemapb/cmd/protoc-gen-rust-schemapb@v0.1.8
+go install github.com/gopherex/protoc-gen-schemapb/cmd/protoc-gen-rust-schemapb@v0.1.9
 ```
 
 Add the plugin alongside `prost` and `prost-crate` in the same EasyP
@@ -109,7 +109,7 @@ request, keyed by fully qualified protobuf name. Run the plugin once per output
 tree. Rust schemas omit descriptions inferred from proto comments; descriptions
 set explicitly in schema options remain.
 
-Use `schemapb = { git = "https://github.com/gopherex/schemapb", tag = "v1.13.5", features = ["prost"] }`
+Use `schemapb = { git = "https://github.com/gopherex/schemapb", tag = "v1.13.7", features = ["prost"] }`
 and expose `fn descriptor_pool() -> &'static prost_reflect::DescriptorPool`
 at the crate root, populated with the same descriptors and their imports.
 No `build.rs`, Serde derives, or additional copies of message types are
@@ -204,6 +204,28 @@ zero value is checked against the constraints); `optional`, message and
 oneof members are present only when set, so `required` is accepted only on
 them. Expressions are CEL; in message rules `this` is the message, `root` is
 the message being validated.
+
+### Partial update masks
+
+Put `mask_of` on a singular protobuf field mask and name the resource field
+in the same request by its proto name:
+
+```proto
+import "google/protobuf/field_mask.proto";
+import "schemapb/options/v1/options.proto";
+
+message UpdateSettingsRequest {
+  Settings settings = 1 [(schemapb.options.v1.field) = {required: true}];
+  google.protobuf.FieldMask update_mask = 2
+      [(schemapb.options.v1.field) = {mask_of: "settings"}];
+}
+```
+
+The validator rejects absent or empty masks and checks only the selected
+resource subtrees. Use a single `*` for full validation. The server owns
+applying the merge to the stored resource. A real `oneof` member cannot
+set `field.required`; use `option (schemapb.options.v1.oneof) = {required: true};`
+on the group instead. Proto3 `optional` fields can still be marked required.
 
 ## Use
 

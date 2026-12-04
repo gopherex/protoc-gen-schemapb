@@ -83,9 +83,11 @@ message MessageOptions {
  *   - computed is allowed on a scalar, enum or well-known scalar field:
  *     validation checks the computed value, and Resolve writes it into the
  *     message. Its result type defaults to the field's type;
- *   - required is allowed only where presence exists (optional, message,
- *     oneof member); an implicit-presence field is always present, use a
- *     constraint (min_len, gt, ...) instead;
+ *   - required needs presence (optional or message); use the oneof option
+ *     `required: true` on a real oneof, not required on an individual member.
+ *     For an implicit-presence field use a constraint such as min_len;
+ *   - mask_of is valid only on a singular google.protobuf.FieldMask. It
+ *     names the sibling resource message by its proto field name;
  *   - description defaults to the field's leading comment, deprecated to
  *     the proto deprecated option.
  */

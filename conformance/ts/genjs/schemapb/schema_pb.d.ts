@@ -42,21 +42,21 @@ export declare const file_schemapb_schema: GenFile;
 export declare type Schema = Message<"schemapb.Schema"> & {
   /**
    * Stable identity of this schema. Required: the validator rejects a schema
-   * whose id is unset or whose name is empty. 
+   * whose id is unset or whose name is empty.
    *
    * @generated from field: schemapb.SchemaIdentity id = 1;
    */
   id?: SchemaIdentity | undefined;
 
   /**
-   * Human description of the schema. 
+   * Human description of the schema.
    *
    * @generated from field: optional string description = 2;
    */
   description?: string | undefined;
 
   /**
-   * The fields that make up the form. 
+   * The fields that make up the form.
    *
    * @generated from field: repeated schemapb.Schema.Field fields = 3;
    */
@@ -65,7 +65,7 @@ export declare type Schema = Message<"schemapb.Schema"> & {
   /**
    * Form-wide invariant rules. `this` is bound to this schema's object:
    * the whole form at the root (same as `root`), the nested object when
-   * the schema is reached through Object/Ref/OneOf/Map. 
+   * the schema is reached through Object/Ref/OneOf/Map.
    *
    * @generated from field: repeated schemapb.Schema.Field.Rule rules = 4;
    */
@@ -81,14 +81,14 @@ export declare type Schema = Message<"schemapb.Schema"> & {
   strict: boolean;
 
   /**
-   * Minimum number of properties that must be present in the values map. 
+   * Minimum number of properties that must be present in the values map.
    *
    * @generated from field: optional uint64 min_properties = 6;
    */
   minProperties?: bigint | undefined;
 
   /**
-   * Maximum number of properties allowed in the values map. 
+   * Maximum number of properties allowed in the values map.
    *
    * @generated from field: optional uint64 max_properties = 7;
    */
@@ -173,7 +173,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
   name: string;
 
   /**
-   * Human description of the field. 
+   * Human description of the field.
    *
    * @generated from field: optional string description = 2;
    */
@@ -194,20 +194,20 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
   required: boolean;
 
   /**
-   * Cross-field CEL validation rules (`this` is bound to this field). 
+   * Cross-field CEL validation rules (`this` is bound to this field).
    *
    * @generated from field: repeated schemapb.Schema.Field.Rule rules = 5;
    */
   rules: Schema_Field_Rule[];
 
   /**
-   * The field kind; exactly one must be set. 
+   * The field kind; exactly one must be set.
    *
    * @generated from oneof schemapb.Schema.Field.kind
    */
   kind: {
     /**
-     * Float field. 
+     * Float field.
      *
      * @generated from field: schemapb.Schema.Field.Float float = 6;
      */
@@ -215,7 +215,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "float";
   } | {
     /**
-     * Double field. 
+     * Double field.
      *
      * @generated from field: schemapb.Schema.Field.Double double = 7;
      */
@@ -223,7 +223,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "double";
   } | {
     /**
-     * Int32 field. 
+     * Int32 field.
      *
      * @generated from field: schemapb.Schema.Field.Int32 int32 = 8;
      */
@@ -231,7 +231,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "int32";
   } | {
     /**
-     * Int64 field. 
+     * Int64 field.
      *
      * @generated from field: schemapb.Schema.Field.Int64 int64 = 9;
      */
@@ -239,7 +239,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "int64";
   } | {
     /**
-     * UInt32 field. 
+     * UInt32 field.
      *
      * @generated from field: schemapb.Schema.Field.UInt32 uint32 = 10;
      */
@@ -247,7 +247,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "uint32";
   } | {
     /**
-     * UInt64 field. 
+     * UInt64 field.
      *
      * @generated from field: schemapb.Schema.Field.UInt64 uint64 = 11;
      */
@@ -255,7 +255,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "uint64";
   } | {
     /**
-     * Bool field. 
+     * Bool field.
      *
      * @generated from field: schemapb.Schema.Field.Bool bool = 12;
      */
@@ -263,7 +263,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "bool";
   } | {
     /**
-     * String field. 
+     * String field.
      *
      * @generated from field: schemapb.Schema.Field.String string = 13;
      */
@@ -271,7 +271,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "string";
   } | {
     /**
-     * Choice (closed value set) field. 
+     * Choice (closed value set) field.
      *
      * @generated from field: schemapb.Schema.Field.Choice choice = 14;
      */
@@ -279,7 +279,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "choice";
   } | {
     /**
-     * Duration field. 
+     * Duration field.
      *
      * @generated from field: schemapb.Schema.Field.Duration duration = 15;
      */
@@ -287,7 +287,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "duration";
   } | {
     /**
-     * Timestamp field. 
+     * Timestamp field.
      *
      * @generated from field: schemapb.Schema.Field.Timestamp timestamp = 16;
      */
@@ -295,7 +295,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "timestamp";
   } | {
     /**
-     * List field. 
+     * List field.
      *
      * @generated from field: schemapb.Schema.Field.List list = 17;
      */
@@ -303,7 +303,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "list";
   } | {
     /**
-     * Nested object field. 
+     * Nested object field.
      *
      * @generated from field: schemapb.Schema.Field.Object object = 18;
      */
@@ -311,7 +311,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "object";
   } | {
     /**
-     * Computed (derived) field. 
+     * Computed (derived) field.
      *
      * @generated from field: schemapb.Schema.Field.Computed computed = 19;
      */
@@ -319,7 +319,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "computed";
   } | {
     /**
-     * Discriminated union field. 
+     * Discriminated union field.
      *
      * @generated from field: schemapb.Schema.Field.OneOf one_of = 28;
      */
@@ -327,7 +327,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "oneOf";
   } | {
     /**
-     * Reference to a named definition in the root schema's defs. 
+     * Reference to a named definition in the root schema's defs.
      *
      * @generated from field: schemapb.Schema.Field.Ref ref = 29;
      */
@@ -335,7 +335,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "ref";
   } | {
     /**
-     * Free-key, typed-value map field. 
+     * Free-key, typed-value map field.
      *
      * @generated from field: schemapb.Schema.Field.Map map = 31;
      */
@@ -343,7 +343,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "map";
   } | {
     /**
-     * Bytes field. 
+     * Bytes field.
      *
      * @generated from field: schemapb.Schema.Field.Bytes bytes = 32;
      */
@@ -351,7 +351,7 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "bytes";
   } | {
     /**
-     * Free-form JSON value field. 
+     * Free-form JSON value field.
      *
      * @generated from field: schemapb.Schema.Field.Json json = 33;
      */
@@ -389,28 +389,28 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
   unit?: string | undefined;
 
   /**
-   * Informative human title for the field. Engine ignores it. 
+   * Informative human title for the field. Engine ignores it.
    *
    * @generated from field: optional string title = 23;
    */
   title?: string | undefined;
 
   /**
-   * If true, this field is deprecated; renderers may warn. Informative. 
+   * If true, this field is deprecated; renderers may warn. Informative.
    *
    * @generated from field: bool deprecated = 24;
    */
   deprecated: boolean;
 
   /**
-   * Example values for documentation/rendering. Purely informative. 
+   * Example values for documentation/rendering. Purely informative.
    *
    * @generated from field: repeated schemapb.Value examples = 25;
    */
   examples: Value[];
 
   /**
-   * If true, the value is sensitive (e.g. a password). Informative. 
+   * If true, the value is sensitive (e.g. a password). Informative.
    *
    * @generated from field: bool secret = 26;
    */
@@ -454,6 +454,15 @@ export declare type Schema_Field = Message<"schemapb.Schema.Field"> & {
    * @generated from field: map<string, schemapb.Value> annotations = 34;
    */
   annotations: { [key: string]: Value };
+
+  /**
+   * On a string-list field, names the sibling resource object whose
+   * validation and resolution are limited to the selected field paths.
+   * Empty masks are invalid. A standalone "*" selects the full resource.
+   *
+   * @generated from field: optional string mask_of = 35;
+   */
+  maskOf?: string | undefined;
 };
 
 /**
@@ -467,72 +476,81 @@ export declare const Schema_FieldSchema: GenMessage<Schema_Field>;
  * Float field kind and its single-field constraints.
  * gt = exclusive min (> 0), gte = inclusive min (>= 1).
  * lt = exclusive max, lte = inclusive max.
+ * A bound holds only when its comparison is true: NaN violates every
+ * bound, an infinity only the bound on its side. finite rejects both.
  *
  * @generated from message schemapb.Schema.Field.Float
  */
 export declare type Schema_Field_Float = Message<"schemapb.Schema.Field.Float"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional float default = 1;
    */
   default?: number | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional float const = 2;
    */
   const?: number | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional float gt = 3;
    */
   gt?: number | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional float gte = 4;
    */
   gte?: number | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional float lt = 5;
    */
   lt?: number | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional float lte = 6;
    */
   lte?: number | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated float in = 7;
    */
   in: number[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated float not_in = 8;
    */
   notIn: number[];
 
   /**
-   * Divisibility: quotient value/multiple_of must be whole. 
+   * Divisibility: quotient value/multiple_of must be whole.
    *
    * @generated from field: optional float multiple_of = 9;
    */
   multipleOf?: number | undefined;
+
+  /**
+   * Value must be finite: NaN and ±Inf are rejected.
+   *
+   * @generated from field: bool finite = 10;
+   */
+  finite: boolean;
 };
 
 /**
@@ -542,73 +560,80 @@ export declare type Schema_Field_Float = Message<"schemapb.Schema.Field.Float"> 
 export declare const Schema_Field_FloatSchema: GenMessage<Schema_Field_Float>;
 
 /**
- * Double field kind and its single-field constraints. 
+ * Double field kind and its single-field constraints (bounds as Float).
  *
  * @generated from message schemapb.Schema.Field.Double
  */
 export declare type Schema_Field_Double = Message<"schemapb.Schema.Field.Double"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional double default = 1;
    */
   default?: number | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional double const = 2;
    */
   const?: number | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional double gt = 3;
    */
   gt?: number | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional double gte = 4;
    */
   gte?: number | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional double lt = 5;
    */
   lt?: number | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional double lte = 6;
    */
   lte?: number | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated double in = 7;
    */
   in: number[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated double not_in = 8;
    */
   notIn: number[];
 
   /**
-   * Divisibility: quotient value/multiple_of must be whole. 
+   * Divisibility: quotient value/multiple_of must be whole.
    *
    * @generated from field: optional double multiple_of = 9;
    */
   multipleOf?: number | undefined;
+
+  /**
+   * Value must be finite: NaN and ±Inf are rejected.
+   *
+   * @generated from field: bool finite = 10;
+   */
+  finite: boolean;
 };
 
 /**
@@ -618,69 +643,69 @@ export declare type Schema_Field_Double = Message<"schemapb.Schema.Field.Double"
 export declare const Schema_Field_DoubleSchema: GenMessage<Schema_Field_Double>;
 
 /**
- * Int32 field kind and its single-field constraints. 
+ * Int32 field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.Int32
  */
 export declare type Schema_Field_Int32 = Message<"schemapb.Schema.Field.Int32"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional int32 default = 1;
    */
   default?: number | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional int32 const = 2;
    */
   const?: number | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional int32 gt = 3;
    */
   gt?: number | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional int32 gte = 4;
    */
   gte?: number | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional int32 lt = 5;
    */
   lt?: number | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional int32 lte = 6;
    */
   lte?: number | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated int32 in = 7;
    */
   in: number[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated int32 not_in = 8;
    */
   notIn: number[];
 
   /**
-   * Divisibility: value % multiple_of must be 0. 
+   * Divisibility: value % multiple_of must be 0.
    *
    * @generated from field: optional int32 multiple_of = 9;
    */
@@ -694,69 +719,69 @@ export declare type Schema_Field_Int32 = Message<"schemapb.Schema.Field.Int32"> 
 export declare const Schema_Field_Int32Schema: GenMessage<Schema_Field_Int32>;
 
 /**
- * Int64 field kind and its single-field constraints. 
+ * Int64 field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.Int64
  */
 export declare type Schema_Field_Int64 = Message<"schemapb.Schema.Field.Int64"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional int64 default = 1;
    */
   default?: bigint | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional int64 const = 2;
    */
   const?: bigint | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional int64 gt = 3;
    */
   gt?: bigint | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional int64 gte = 4;
    */
   gte?: bigint | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional int64 lt = 5;
    */
   lt?: bigint | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional int64 lte = 6;
    */
   lte?: bigint | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated int64 in = 7;
    */
   in: bigint[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated int64 not_in = 8;
    */
   notIn: bigint[];
 
   /**
-   * Divisibility: value % multiple_of must be 0. 
+   * Divisibility: value % multiple_of must be 0.
    *
    * @generated from field: optional int64 multiple_of = 9;
    */
@@ -770,69 +795,69 @@ export declare type Schema_Field_Int64 = Message<"schemapb.Schema.Field.Int64"> 
 export declare const Schema_Field_Int64Schema: GenMessage<Schema_Field_Int64>;
 
 /**
- * UInt32 field kind and its single-field constraints. 
+ * UInt32 field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.UInt32
  */
 export declare type Schema_Field_UInt32 = Message<"schemapb.Schema.Field.UInt32"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional uint32 default = 1;
    */
   default?: number | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional uint32 const = 2;
    */
   const?: number | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional uint32 gt = 3;
    */
   gt?: number | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional uint32 gte = 4;
    */
   gte?: number | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional uint32 lt = 5;
    */
   lt?: number | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional uint32 lte = 6;
    */
   lte?: number | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated uint32 in = 7;
    */
   in: number[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated uint32 not_in = 8;
    */
   notIn: number[];
 
   /**
-   * Divisibility: value % multiple_of must be 0. 
+   * Divisibility: value % multiple_of must be 0.
    *
    * @generated from field: optional uint32 multiple_of = 9;
    */
@@ -846,69 +871,69 @@ export declare type Schema_Field_UInt32 = Message<"schemapb.Schema.Field.UInt32"
 export declare const Schema_Field_UInt32Schema: GenMessage<Schema_Field_UInt32>;
 
 /**
- * UInt64 field kind and its single-field constraints. 
+ * UInt64 field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.UInt64
  */
 export declare type Schema_Field_UInt64 = Message<"schemapb.Schema.Field.UInt64"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional uint64 default = 1;
    */
   default?: bigint | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional uint64 const = 2;
    */
   const?: bigint | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional uint64 gt = 3;
    */
   gt?: bigint | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional uint64 gte = 4;
    */
   gte?: bigint | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional uint64 lt = 5;
    */
   lt?: bigint | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional uint64 lte = 6;
    */
   lte?: bigint | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated uint64 in = 7;
    */
   in: bigint[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated uint64 not_in = 8;
    */
   notIn: bigint[];
 
   /**
-   * Divisibility: value % multiple_of must be 0. 
+   * Divisibility: value % multiple_of must be 0.
    *
    * @generated from field: optional uint64 multiple_of = 9;
    */
@@ -922,20 +947,20 @@ export declare type Schema_Field_UInt64 = Message<"schemapb.Schema.Field.UInt64"
 export declare const Schema_Field_UInt64Schema: GenMessage<Schema_Field_UInt64>;
 
 /**
- * Bool field kind. 
+ * Bool field kind.
  *
  * @generated from message schemapb.Schema.Field.Bool
  */
 export declare type Schema_Field_Bool = Message<"schemapb.Schema.Field.Bool"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional bool default = 1;
    */
   default?: boolean | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional bool const = 2;
    */
@@ -949,62 +974,62 @@ export declare type Schema_Field_Bool = Message<"schemapb.Schema.Field.Bool"> & 
 export declare const Schema_Field_BoolSchema: GenMessage<Schema_Field_Bool>;
 
 /**
- * String field kind and its single-field constraints. 
+ * String field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.String
  */
 export declare type Schema_Field_String = Message<"schemapb.Schema.Field.String"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional string default = 1;
    */
   default?: string | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional string const = 2;
    */
   const?: string | undefined;
 
   /**
-   * Exact character (Unicode code point) length required. 
+   * Exact character (Unicode code point) length required.
    *
    * @generated from field: optional uint64 len = 3;
    */
   len?: bigint | undefined;
 
   /**
-   * Minimum character length. 
+   * Minimum character length.
    *
    * @generated from field: optional uint64 min_len = 4;
    */
   minLen?: bigint | undefined;
 
   /**
-   * Maximum character length. 
+   * Maximum character length.
    *
    * @generated from field: optional uint64 max_len = 5;
    */
   maxLen?: bigint | undefined;
 
   /**
-   * RE2 regular expression the value must match. 
+   * RE2 regular expression the value must match.
    *
    * @generated from field: optional string pattern = 6;
    */
   pattern?: string | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated string in = 7;
    */
   in: string[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated string not_in = 8;
    */
@@ -1038,69 +1063,69 @@ export declare const Schema_Field_StringSchema: GenMessage<Schema_Field_String>;
 
 /**
  * Bytes field kind and its single-field constraints. Values travel as
- * protobuf bytes (base64 in protoJSON) and are CEL-native `bytes`. 
+ * protobuf bytes (base64 in protoJSON) and are CEL-native `bytes`.
  *
  * @generated from message schemapb.Schema.Field.Bytes
  */
 export declare type Schema_Field_Bytes = Message<"schemapb.Schema.Field.Bytes"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional bytes default = 1;
    */
   default?: Uint8Array | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional bytes const = 2;
    */
   const?: Uint8Array | undefined;
 
   /**
-   * Exact byte length required. 
+   * Exact byte length required.
    *
    * @generated from field: optional uint64 len = 3;
    */
   len?: bigint | undefined;
 
   /**
-   * Minimum byte length. 
+   * Minimum byte length.
    *
    * @generated from field: optional uint64 min_len = 4;
    */
   minLen?: bigint | undefined;
 
   /**
-   * Maximum byte length. 
+   * Maximum byte length.
    *
    * @generated from field: optional uint64 max_len = 5;
    */
   maxLen?: bigint | undefined;
 
   /**
-   * Value must start with this prefix. 
+   * Value must start with this prefix.
    *
    * @generated from field: optional bytes prefix = 6;
    */
   prefix?: Uint8Array | undefined;
 
   /**
-   * Value must end with this suffix. 
+   * Value must end with this suffix.
    *
    * @generated from field: optional bytes suffix = 7;
    */
   suffix?: Uint8Array | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated bytes in = 8;
    */
   in: Uint8Array[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated bytes not_in = 9;
    */
@@ -1124,7 +1149,7 @@ export declare const Schema_Field_BytesSchema: GenMessage<Schema_Field_Bytes>;
  */
 export declare type Schema_Field_Json = Message<"schemapb.Schema.Field.Json"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional schemapb.Value default = 1;
    */
@@ -1150,14 +1175,14 @@ export declare const Schema_Field_JsonSchema: GenMessage<Schema_Field_Json>;
  */
 export declare type Schema_Field_Choice = Message<"schemapb.Schema.Field.Choice"> & {
   /**
-   * The static allowed set (and the renderer's option list). 
+   * The static allowed set (and the renderer's option list).
    *
    * @generated from field: repeated schemapb.Schema.Field.Choice.Option options = 1;
    */
   options: Schema_Field_Choice_Option[];
 
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional schemapb.Value default = 2;
    */
@@ -1193,34 +1218,34 @@ export declare type Schema_Field_Choice = Message<"schemapb.Schema.Field.Choice"
 export declare const Schema_Field_ChoiceSchema: GenMessage<Schema_Field_Choice>;
 
 /**
- * One selectable option. 
+ * One selectable option.
  *
  * @generated from message schemapb.Schema.Field.Choice.Option
  */
 export declare type Schema_Field_Choice_Option = Message<"schemapb.Schema.Field.Choice.Option"> & {
   /**
-   * The value this option stands for (typed). 
+   * The value this option stands for (typed).
    *
    * @generated from field: schemapb.Value value = 1;
    */
   value?: Value | undefined;
 
   /**
-   * Human label for renderers; empty => display the value itself. 
+   * Human label for renderers; empty => display the value itself.
    *
    * @generated from field: string label = 2;
    */
   label: string;
 
   /**
-   * Human description of the option. 
+   * Human description of the option.
    *
    * @generated from field: string description = 3;
    */
   description: string;
 
   /**
-   * Renderers may hide or warn on deprecated options. 
+   * Renderers may hide or warn on deprecated options.
    *
    * @generated from field: bool deprecated = 4;
    */
@@ -1234,41 +1259,41 @@ export declare type Schema_Field_Choice_Option = Message<"schemapb.Schema.Field.
 export declare const Schema_Field_Choice_OptionSchema: GenMessage<Schema_Field_Choice_Option>;
 
 /**
- * Duration field kind with optional range bounds. 
+ * Duration field kind with optional range bounds.
  *
  * @generated from message schemapb.Schema.Field.Duration
  */
 export declare type Schema_Field_Duration = Message<"schemapb.Schema.Field.Duration"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional google.protobuf.Duration default = 1;
    */
   default?: Duration | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional google.protobuf.Duration gt = 2;
    */
   gt?: Duration | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional google.protobuf.Duration gte = 3;
    */
   gte?: Duration | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional google.protobuf.Duration lt = 4;
    */
   lt?: Duration | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional google.protobuf.Duration lte = 5;
    */
@@ -1282,41 +1307,41 @@ export declare type Schema_Field_Duration = Message<"schemapb.Schema.Field.Durat
 export declare const Schema_Field_DurationSchema: GenMessage<Schema_Field_Duration>;
 
 /**
- * Timestamp field kind with optional range bounds. 
+ * Timestamp field kind with optional range bounds.
  *
  * @generated from message schemapb.Schema.Field.Timestamp
  */
 export declare type Schema_Field_Timestamp = Message<"schemapb.Schema.Field.Timestamp"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional google.protobuf.Timestamp default = 1;
    */
   default?: Timestamp | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional google.protobuf.Timestamp gt = 2;
    */
   gt?: Timestamp | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional google.protobuf.Timestamp gte = 3;
    */
   gte?: Timestamp | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional google.protobuf.Timestamp lt = 4;
    */
   lt?: Timestamp | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional google.protobuf.Timestamp lte = 5;
    */
@@ -1330,34 +1355,34 @@ export declare type Schema_Field_Timestamp = Message<"schemapb.Schema.Field.Time
 export declare const Schema_Field_TimestampSchema: GenMessage<Schema_Field_Timestamp>;
 
 /**
- * List field kind: a repeated value described by its element field(s). 
+ * List field kind: a repeated value described by its element field(s).
  *
  * @generated from message schemapb.Schema.Field.List
  */
 export declare type Schema_Field_List = Message<"schemapb.Schema.Field.List"> & {
   /**
-   * Element field definition(s) describing list items. 
+   * Element field definition(s) describing list items.
    *
    * @generated from field: repeated schemapb.Schema.Field items = 1;
    */
   items: Schema_Field[];
 
   /**
-   * Minimum number of items. 
+   * Minimum number of items.
    *
    * @generated from field: optional uint64 min_items = 2;
    */
   minItems?: bigint | undefined;
 
   /**
-   * Maximum number of items. 
+   * Maximum number of items.
    *
    * @generated from field: optional uint64 max_items = 3;
    */
   maxItems?: bigint | undefined;
 
   /**
-   * If true, items must be unique. 
+   * If true, items must be unique.
    *
    * @generated from field: bool unique = 4;
    */
@@ -1386,13 +1411,13 @@ export declare type Schema_Field_List = Message<"schemapb.Schema.Field.List"> & 
 export declare const Schema_Field_ListSchema: GenMessage<Schema_Field_List>;
 
 /**
- * Object field kind: a nested sub-form described by its own Schema. 
+ * Object field kind: a nested sub-form described by its own Schema.
  *
  * @generated from message schemapb.Schema.Field.Object
  */
 export declare type Schema_Field_Object = Message<"schemapb.Schema.Field.Object"> & {
   /**
-   * Nested object schema. 
+   * Nested object schema.
    *
    * @generated from field: optional schemapb.Schema schema = 1;
    */
@@ -1430,21 +1455,21 @@ export declare const Schema_Field_ObjectSchema: GenMessage<Schema_Field_Object>;
 export declare type Schema_Field_Map = Message<"schemapb.Schema.Field.Map"> & {
   /**
    * Schema every map value must satisfy. Absent => values are accepted
-   * unvalidated (any object). Mutually exclusive with `value_field`. 
+   * unvalidated (any object). Mutually exclusive with `value_field`.
    *
    * @generated from field: optional schemapb.Schema value_schema = 1;
    */
   valueSchema?: Schema | undefined;
 
   /**
-   * Minimum number of entries. 
+   * Minimum number of entries.
    *
    * @generated from field: optional uint64 min_entries = 2;
    */
   minEntries?: bigint | undefined;
 
   /**
-   * Maximum number of entries. 
+   * Maximum number of entries.
    *
    * @generated from field: optional uint64 max_entries = 3;
    */
@@ -1507,7 +1532,7 @@ export declare const Schema_Field_MapSchema: GenMessage<Schema_Field_Map>;
 export declare type Schema_Field_Computed = Message<"schemapb.Schema.Field.Computed"> & {
   /**
    * CEL expression producing the value. Reads `root` (inputs + already
-   * computed values). Bound the same way as Rule expressions. 
+   * computed values). Bound the same way as Rule expressions.
    *
    * @generated from field: string expr = 1;
    */
@@ -1516,7 +1541,7 @@ export declare type Schema_Field_Computed = Message<"schemapb.Schema.Field.Compu
   /**
    * Result type, used to marshal the value back into the form as a
    * canonical Value variant. Optional: if unset the implementation
-   * infers the type from the type-checked expression. 
+   * infers the type from the type-checked expression.
    *
    * @generated from field: optional schemapb.Schema.Field.ResultType result = 2;
    */
@@ -1541,28 +1566,28 @@ export declare const Schema_Field_ComputedSchema: GenMessage<Schema_Field_Comput
  */
 export declare type Schema_Field_Rule = Message<"schemapb.Schema.Field.Rule"> & {
   /**
-   * CEL boolean expression; true means the value is valid. 
+   * CEL boolean expression; true means the value is valid.
    *
    * @generated from field: string expr = 1;
    */
   expr: string;
 
   /**
-   * Message shown to the user when expr is false. 
+   * Message shown to the user when expr is false.
    *
    * @generated from field: string message = 2;
    */
   message: string;
 
   /**
-   * Stable rule id, for mapping errors back to rules. 
+   * Stable rule id, for mapping errors back to rules.
    *
    * @generated from field: optional string id = 3;
    */
   id?: string | undefined;
 
   /**
-   * Severity; defaults to ERROR. 
+   * Severity; defaults to ERROR.
    *
    * @generated from field: optional schemapb.Schema.Field.Severity severity = 4;
    */
@@ -1584,14 +1609,14 @@ export declare const Schema_Field_RuleSchema: GenMessage<Schema_Field_Rule>;
  */
 export declare type Schema_Field_OneOf = Message<"schemapb.Schema.Field.OneOf"> & {
   /**
-   * Property name in the value object that selects the variant. 
+   * Property name in the value object that selects the variant.
    *
    * @generated from field: string discriminator = 1;
    */
   discriminator: string;
 
   /**
-   * Variant schemas keyed by the discriminator value. 
+   * Variant schemas keyed by the discriminator value.
    *
    * @generated from field: map<string, schemapb.Schema> variants = 2;
    */
@@ -1626,7 +1651,7 @@ export declare type Schema_Field_Ref = Message<"schemapb.Schema.Field.Ref"> & {
    */
   target: {
     /**
-     * Name of the def in the root schema's defs map. 
+     * Name of the def in the root schema's defs map.
      *
      * @generated from field: string name = 1;
      */
@@ -1634,7 +1659,7 @@ export declare type Schema_Field_Ref = Message<"schemapb.Schema.Field.Ref"> & {
     case: "name";
   } | {
     /**
-     * Identity of a registered schema (resolved via defs / Link). 
+     * Identity of a registered schema (resolved via defs / Link).
      *
      * @generated from field: schemapb.SchemaIdentity id = 2;
      */
@@ -1657,13 +1682,13 @@ export declare type Schema_Field_Ref = Message<"schemapb.Schema.Field.Ref"> & {
 export declare const Schema_Field_RefSchema: GenMessage<Schema_Field_Ref>;
 
 /**
- * ResultType is the value type a Computed expression yields. 
+ * ResultType is the value type a Computed expression yields.
  *
  * @generated from enum schemapb.Schema.Field.ResultType
  */
 export enum Schema_Field_ResultType {
   /**
-   * Unset: infer from the expression. 
+   * Unset: infer from the expression.
    *
    * @generated from enum value: RESULT_TYPE_UNSPECIFIED = 0;
    */
@@ -1710,7 +1735,7 @@ export enum Schema_Field_ResultType {
   BYTES = 8,
 
   /**
-   * Arbitrary Value: the expression result is stored as-is (dyn). 
+   * Arbitrary Value: the expression result is stored as-is (dyn).
    *
    * @generated from enum value: RESULT_TYPE_JSON = 9;
    */
@@ -1723,27 +1748,27 @@ export enum Schema_Field_ResultType {
 export declare const Schema_Field_ResultTypeSchema: GenEnum<Schema_Field_ResultType>;
 
 /**
- * Severity of a failed rule. 
+ * Severity of a failed rule.
  *
  * @generated from enum schemapb.Schema.Field.Severity
  */
 export enum Schema_Field_Severity {
   /**
-   * Unset: treated as ERROR. 
+   * Unset: treated as ERROR.
    *
    * @generated from enum value: SEVERITY_UNSPECIFIED = 0;
    */
   UNSPECIFIED = 0,
 
   /**
-   * Blocks submit. 
+   * Blocks submit.
    *
    * @generated from enum value: SEVERITY_ERROR = 1;
    */
   ERROR = 1,
 
   /**
-   * Surfaced to the user but does not block submit. 
+   * Surfaced to the user but does not block submit.
    *
    * @generated from enum value: SEVERITY_WARNING = 2;
    */
@@ -1764,21 +1789,21 @@ export declare const Schema_Field_SeveritySchema: GenEnum<Schema_Field_Severity>
  */
 export declare type SchemaIdentity = Message<"schemapb.SchemaIdentity"> & {
   /**
-   * Grouping namespace, e.g. a product or team. Optional. 
+   * Grouping namespace, e.g. a product or team. Optional.
    *
    * @generated from field: string namespace = 1;
    */
   namespace: string;
 
   /**
-   * Schema name, unique within its namespace. Required. 
+   * Schema name, unique within its namespace. Required.
    *
    * @generated from field: string name = 2;
    */
   name: string;
 
   /**
-   * Schema version, e.g. "v1" or a semver string. Optional. 
+   * Schema version, e.g. "v1" or a semver string. Optional.
    *
    * @generated from field: string version = 3;
    */

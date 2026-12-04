@@ -9,6 +9,7 @@ import (
 	"google.golang.org/protobuf/reflect/protodesc"
 	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/known/anypb"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 	"google.golang.org/protobuf/types/pluginpb"
@@ -35,7 +36,7 @@ func file(t *testing.T, body string) (*protogen.Plugin, *protogen.Message) {
 	src := `
 name: "t/v1/t.proto" package: "t.v1" syntax: "proto3"
 dependency: ["schemapb/options/v1/options.proto", "google/protobuf/timestamp.proto", "google/protobuf/struct.proto",
-  "google/protobuf/any.proto"]
+  "google/protobuf/any.proto", "google/protobuf/field_mask.proto"]
 options { go_package: "example.com/t/v1;tv1" }
 enum_type { name: "E" value { name: "E_UNSPECIFIED" number: 0 } value { name: "E_A" number: 1 } }
 message_type { name: "Inner" field { name: "x" number: 1 label: LABEL_OPTIONAL type: TYPE_STRING } }
@@ -52,6 +53,7 @@ message_type { name: "M" ` + body + ` }
 		protodesc.ToFileDescriptorProto(timestamppb.File_google_protobuf_timestamp_proto),
 		protodesc.ToFileDescriptorProto(structpb.File_google_protobuf_struct_proto),
 		protodesc.ToFileDescriptorProto(anypb.File_google_protobuf_any_proto),
+		protodesc.ToFileDescriptorProto(fieldmaskpb.File_google_protobuf_field_mask_proto),
 	}
 	deps = append(deps, schemapbFiles()...)
 	deps = append(deps, protodesc.ToFileDescriptorProto(optionsv1.File_schemapb_options_v1_options_proto), fdp)
@@ -122,6 +124,19 @@ func TestSchemaRejects(t *testing.T) {
 		{
 			"required implicit", field(`name: "a" number: 1 label: LABEL_OPTIONAL type: TYPE_STRING`, `required: true`),
 			"required needs field presence",
+		},
+		{
+			"mask on a string", field(`name: "a" number: 1 label: LABEL_OPTIONAL type: TYPE_STRING`, `mask_of: "settings"`),
+			"mask_of requires a singular google.protobuf.FieldMask",
+		},
+		{
+			"mask target missing", field(`name: "a" number: 1 label: LABEL_OPTIONAL type: TYPE_MESSAGE type_name: ".google.protobuf.FieldMask"`, `mask_of: "missing"`),
+			"mask_of must name a singular sibling resource message",
+		},
+		{
+			"required real oneof member",
+			`oneof_decl { name: "pick" } ` + field(`name: "a" number: 1 label: LABEL_OPTIONAL type: TYPE_STRING oneof_index: 0`, `required: true`),
+			"use (schemapb.options.v1.oneof) = {required: true}",
 		},
 		{
 			"required repeated", field(`name: "a" number: 1 label: LABEL_REPEATED type: TYPE_STRING`, `required: true`),
@@ -225,5 +240,23 @@ func TestSchemaDerivations(t *testing.T) {
 
 	if len(union.AnyTypes) != 1 || union.AnyTypes[0].Desc.FullName() != "t.v1.Inner" {
 		t.Errorf("AnyTypes: %v", union.AnyTypes)
+	}
+}
+
+func TestUpdateFieldMask(t *testing.T) {
+	t.Parallel()
+
+	result, err := schemaOf(t, `
+field { name: "settings" number: 1 label: LABEL_OPTIONAL type: TYPE_MESSAGE type_name: ".t.v1.Inner"
+  options { [schemapb.options.v1.field] { required: true } } }
+field { name: "update_mask" number: 2 label: LABEL_OPTIONAL type: TYPE_MESSAGE type_name: ".google.protobuf.FieldMask"
+  options { [schemapb.options.v1.field] { mask_of: "settings" } } }
+`)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if fields := result.Schema.GetFields(); len(fields) != 2 || fields[1].GetMaskOf() != "settings" {
+		t.Fatalf("missing mask link: %v", fields)
 	}
 }

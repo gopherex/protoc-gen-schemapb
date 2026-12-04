@@ -34,7 +34,8 @@ YARN      := "$(BIN)/yarn"
 DESC      := $(BUILD)/descriptors.binpb
 RUST_OUT  := $(BUILD)/rust
 PROST_BIN := $(TOOLS)/prost/bin
-RUST_PROTO = $(filter-out conformance/edition/v1/edition.proto,$(CONF_PROTO)) $(TS_ONLY_PROTO) conformance/v1/user_id.proto conformance/v1/presence.proto
+PROTO_UPDATE := conformance/v1/update.proto
+RUST_PROTO = $(filter-out conformance/edition/v1/edition.proto,$(CONF_PROTO)) $(TS_ONLY_PROTO) conformance/v1/user_id.proto conformance/v1/presence.proto $(PROTO_UPDATE)
 PROTOCGEN := go run ./internal/tools/protocgen -set $(DESC)
 CONF_PROTO := conformance/v1/conformance.proto conformance/v1/kinds.proto conformance/v1/envelope.proto conformance/v1/reserved.proto \
   conformance/other/v1/other.proto conformance/edition/v1/edition.proto
@@ -85,8 +86,8 @@ gen: build descriptors ## Regenerate options Go code and the conformance code
 	  -opt target=ts,import_extension=js,rewrite_imports=./schemapb/*_pb.js:@gopherex/schemapb \
 	  schemapb/options/v1/options.proto
 	rm -rf conformance/gen/go conformance/ts/gen
-	$(PROTOCGEN) -plugin "$(BIN)/protoc-gen-go" -out conformance/gen/go -opt paths=source_relative $(CONF_PROTO)
-	$(PROTOCGEN) -plugin "$(BIN)/protoc-gen-go-schemapb" -out conformance/gen/go -opt paths=source_relative $(CONF_PROTO)
+	$(PROTOCGEN) -plugin "$(BIN)/protoc-gen-go" -out conformance/gen/go -opt paths=source_relative $(CONF_PROTO) $(PROTO_UPDATE)
+	$(PROTOCGEN) -plugin "$(BIN)/protoc-gen-go-schemapb" -out conformance/gen/go -opt paths=source_relative $(CONF_PROTO) $(PROTO_UPDATE)
 	$(PROTOCGEN) -plugin conformance/ts/node_modules/.bin/protoc-gen-es -out conformance/ts/gen \
 	  -opt target=ts,import_extension=js \
 	  $(CONF_PROTO) $(TS_ONLY_PROTO) schemapb/options/v1/options.proto schemapb/schema.proto schemapb/value.proto schemapb/errors.proto
@@ -99,6 +100,15 @@ gen: build descriptors ## Regenerate options Go code and the conformance code
 	  $(CONF_PROTO) schemapb/options/v1/options.proto schemapb/schema.proto schemapb/value.proto schemapb/errors.proto
 	$(PROTOCGEN) -plugin "$(BIN)/protoc-gen-ts-schemapb" -out conformance/ts/genjs \
 	  -opt target=js+dts,import_extension=js $(CONF_PROTO)
+	$(MAKE) --no-print-directory normalize-proto-comments
+
+.PHONY: normalize-proto-comments
+normalize-proto-comments:
+	# protoc-gen-es preserves spaces before a proto block comment's closing delimiter.
+	for file in conformance/ts/gen/schemapb/schema_pb.ts conformance/ts/genjs/schemapb/schema_pb.d.ts; do
+	  sed -i.bak -E '/^[[:blank:]]*\*/s/[[:blank:]]+$$//' "$$file"
+	  rm "$$file.bak"
+	done
 
 .PHONY: configure-rust
 configure-rust: ## Install the two pinned prost code generators into .tools

@@ -72,8 +72,8 @@ var _Failure_schemapb = sync.OnceValue(func() *protomsg.Validator {
 		"lue\x12\x82\x01StructValue is a string-keyed map of value" +
 		"s: the representation of a whole\nform, an Object" +
 		" field's value, and a Map field's value.\x1a0\n\x06fiel" +
-		"ds\xfa\x01%\"\x1a\n\x05value\xea\x01\x10\n\x0eschemapb.Value*\a\n\x03keyj\x00J\xa7\x1b\n\x18s" +
-		"chemapb.ValidationError\x12\x8a\x1b\n\x1b\n\bschemapb\x12\x0fValidati" +
+		"ds\xfa\x01%\"\x1a\n\x05value\xea\x01\x10\n\x0eschemapb.Value*\a\n\x03keyj\x00J\xa4\x1c\n\x18s" +
+		"chemapb.ValidationError\x12\x87\x1c\n\x1b\n\bschemapb\x12\x0fValidati" +
 		"onError\x12\xbf\x02ValidationError is a single validation" +
 		" failure. The contract fields are\npath, code and" +
 		" the typed expected/actual values; ordering of e" +
@@ -83,9 +83,9 @@ var _Failure_schemapb = sync.OnceValue(func() *protomsg.Validator {
 		"lts across\nimplementations byte-for-byte.\x1a\x8b\x01\n\x04pa" +
 		"th\x12\x80\x01Path to the failed field, e.g. \"max_connect" +
 		"ions\",\n\"subnets.my-subnet-a.cidr\", \"replicas[3]." +
-		"name\". Empty for form-level\nfailures.j\x00\x1a\xcd\r\n\x04code" +
+		"name\". Empty for form-level\nfailures.j\x00\x1a\xca\x0e\n\x04code" +
 		"\x124Stable machine code identifying the kind of fa" +
-		"ilure.r\x8e\r\n\x1a\n\x18J\x16ERROR_CODE_UNSPECIFIED\n/\n\x1aJ\x18ERROR" +
+		"ilure.r\x8b\x0e\n\x1a\n\x18J\x16ERROR_CODE_UNSPECIFIED\n/\n\x1aJ\x18ERROR" +
 		"_CODE_TYPE_MISMATCH\x1a\x11Value/type shape.\n\x1f\n\x1dJ\x1bERRO" +
 		"R_CODE_REQUIRED_MISSING\n\x1b\n\x19J\x17ERROR_CODE_NOT_NULL" +
 		"ABLE\n\x1c\n\x1aJ\x18ERROR_CODE_UNKNOWN_FIELD\n!\n\x1fJ\x1dERROR_CO" +
@@ -95,93 +95,96 @@ var _Failure_schemapb = sync.OnceValue(func() *protomsg.Validator {
 		"DE_LT_VIOLATED\n\x1b\n\x19J\x17ERROR_CODE_LTE_VIOLATED\n!\n\x1fJ" +
 		"\x1dERROR_CODE_NOT_IN_ALLOWED_SET\n\x1f\n\x1dJ\x1bERROR_CODE_I" +
 		"N_FORBIDDEN_SET\n#\n!J\x1fERROR_CODE_MULTIPLE_OF_VIOL" +
-		"ATED\n0\n\x19J\x17ERROR_CODE_LEN_MISMATCH\x1a\x13String constr" +
-		"aints.\n\x1f\n\x1dJ\x1bERROR_CODE_MIN_LEN_VIOLATED\n\x1f\n\x1dJ\x1bERR" +
-		"OR_CODE_MAX_LEN_VIOLATED\n\x1f\n\x1dJ\x1bERROR_CODE_PATTERN" +
-		"_MISMATCH\n\x1e\n\x1cJ\x1aERROR_CODE_FORMAT_MISMATCH\n?\n\x1cJ\x1aE" +
-		"RROR_CODE_PREFIX_MISMATCH\x1a\x1fString/bytes affix co" +
-		"nstraints.\n\x1e\n\x1cJ\x1aERROR_CODE_SUFFIX_MISMATCH\n\xa8\x01\n\x1fJ" +
-		"\x1dERROR_CODE_UNSUPPORTED_FORMAT\x1a\x84\x01The schema name" +
-		"s a format this implementation does not support." +
-		" Failing\nloudly is mandatory: a format may never" +
-		" be silently skipped.\n6\n\x1fJ\x1dERROR_CODE_CHOICE_NOT" +
-		"_ALLOWED\x1a\x13Choice constraints.\n4\n\x1fJ\x1dERROR_CODE_MI" +
-		"N_ITEMS_VIOLATED\x1a\x11List constraints.\n!\n\x1fJ\x1dERROR_C" +
-		"ODE_MAX_ITEMS_VIOLATED\n\x19\n\x17J\x15ERROR_CODE_NOT_UNIQU" +
-		"E\n\"\n J\x1eERROR_CODE_LIST_COUNT_MISMATCH\n5\n!J\x1fERROR" +
-		"_CODE_MIN_ENTRIES_VIOLATED\x1a\x10Map constraints.\n#\n!" +
-		"J\x1fERROR_CODE_MAX_ENTRIES_VIOLATED\n?\n$J\"ERROR_COD" +
-		"E_MIN_PROPERTIES_VIOLATED\x1a\x17Form-level constraint" +
-		"s.\n&\n$J\"ERROR_CODE_MAX_PROPERTIES_VIOLATED\n2\n\"J " +
-		"ERROR_CODE_DISCRIMINATOR_MISSING\x1a\fComposition.\n\x1e" +
-		"\n\x1cJ\x1aERROR_CODE_UNKNOWN_VARIANT\n\x1a\n\x18J\x16ERROR_CODE_U" +
-		"NKNOWN_REF\n(\n\x1aJ\x18ERROR_CODE_RULE_VIOLATED\x1a\nCEL la" +
-		"yer.\n\x19\n\x17J\x15ERROR_CODE_EXPR_ERROR\n\xa5\x01\n\x1bJ\x19ERROR_CODE" +
-		"_INVALID_SCHEMA\x1a\x85\x01Schema descriptor itself is ma" +
-		"lformed (bad identity, no kind chosen,\ncomputed-" +
-		"field cycle, invalid CEL/Mustache/pattern source" +
-		", ...).\x1a\xa4\x01\n\bexpected\x12\x84\x01The constraint boundary t" +
-		"hat was violated (min/max/const/pattern/allowed\n" +
-		"set/...), as a canonical Value. Absent when not " +
-		"applicable.\xea\x01\x10\n\x0eschemapb.Value\x1a\x87\x01\n\x06actual\x12jThe o" +
-		"ffending value, canonical form. Absent when not " +
-		"applicable; MASKED\n(absent) for fields marked se" +
-		"cret.\xea\x01\x10\n\x0eschemapb.Value\x1a\x92\x01\n\nconstraint\x12\x81\x01Name o" +
-		"f the structured constraint that failed (\"gte\", " +
-		"\"pattern\",\n\"min_items\", ...). Empty for CEL-rule" +
-		" and schema-level failures.j\x00\x1aO\n\x04expr\x12EFor CEL f" +
-		"ailures: the source expression that was violated" +
-		" or errored.j\x00\x1aE\n\arule_id\x128Id of the authored ru" +
-		"le that failed, if it declared one.j\x00\x1a\xee\x01\n\bseveri" +
-		"ty\x12@Severity; defaults to ERROR. WARNING errors " +
-		"do not block submit.r\x9f\x01\n2\n\x16J\x14SEVERITY_UNSPECIFIE" +
-		"D\x1a\x18Unset: treated as ERROR.\n\"\n\x10J\x0eSEVERITY_ERROR\x1a" +
-		"\x0eBlocks submit.\nE\n\x12J\x10SEVERITY_WARNING\x1a/Surfaced " +
-		"to the user but does not block submit.\x1a\x8b\x01\n\amessa" +
-		"ge\x12~Human-readable message rendered from the cod" +
-		"e's ErrorSpec template.\nInformative only — NOT" +
-		" part of the conformance contract.j\x00\x1ah\n\rpath_seg" +
-		"ments\x123Structured counterpart of path; empty for" +
-		" the root.\x8a\x01!\n\x1f\n\x04item\xea\x01\x16\n\x14schemapb.PathSegment\x1a\x83" +
-		"\x01\n\x03key\x12zTrue when the failure concerns the map K" +
-		"EY that ends path (see\nSchema.Field.Map.key_fiel" +
-		"d), not the value stored under it.b\x00J\xc2\x03\n\x19schemap" +
-		"b.ValidationResult\x12\xa4\x03\n\x1c\n\bschemapb\x12\x10ValidationRes" +
-		"ult\x12>ValidationResult is the complete outcome of" +
-		" validating a form.\x1au\n\x06errors\x12CAll failures, in " +
-		"the spec's deterministic order. Empty means vali" +
-		"d.\x8a\x01%\n#\n\x04item\xea\x01\x1a\n\x18schemapb.ValidationError\x1a\xcc\x01\n\x06s" +
-		"chema\x12\xa5\x01Identity of the schema the value was val" +
-		"idated against. Set by typed\nmessage validators " +
-		"(protoc-gen-schemapb); engine-level Validate on\n" +
-		"plain values leaves it unset.\xea\x01\x19\n\x17schemapb.Schem" +
-		"aIdentityJ\xf4\t\n\x0eschemapb.Value\x12\xe1\t\n\x11\n\bschemapb\x12\x05Val" +
-		"ue\x12\x96\aValue is the typed value container for sche" +
-		"mapb. It replaces\ngoogle.protobuf.Value (a JSON " +
-		"model where every number is a double) so that\nin" +
-		"teger kinds keep full 64-bit precision across la" +
-		"nguages.\n\nMapping to CEL types is 1:1 and define" +
-		"d by the spec:\nint32/int64   -> int        uint3" +
-		"2/uint64 -> uint\nfloat/double  -> double     boo" +
-		"l          -> bool\nstring        -> string     d" +
-		"uration      -> google.protobuf.Duration\ntimesta" +
-		"mp     -> google.protobuf.Timestamp\nlist        " +
-		"  -> list       struct        -> map\nnull       " +
-		"   -> null       bytes         -> bytes\n\nIn prot" +
-		"oJSON, int64/uint64 serialise as strings (standa" +
-		"rd protobuf JSON\nmapping), so JavaScript clients" +
-		" keep precision via bigint.\n\nCanonical form (REQ" +
-		"UIRED for conformance): a value stored for a fie" +
-		"ld MUST\nuse the variant matching the field's dec" +
-		"lared kind — e.g. an Int64 field's\nvalue is al" +
-		"ways `int64_value`, never `int32_value`, even wh" +
-		"en it fits.\x1a\x1e\n\nnull_valuer\x10\n\x0e\n\fJ\nNULL_VALUE\x1a\x0e\n\nb" +
-		"ool_valueb\x00\x1a\x0f\n\vint32_valueB\x00\x1a\x0f\n\vint64_valueJ\x00\x1a\x10\n" +
-		"\fuint32_valueR\x00\x1a\x10\n\fuint64_valueZ\x00\x1a\x0f\n\vfloat_value" +
-		"2\x00\x1a\x10\n\fdouble_value:\x00\x1a\x10\n\fstring_valuej\x00\x1a\x12\n\x0edurati" +
-		"on_valuez\x00\x1a\x14\n\x0ftimestamp_value\x82\x01\x00\x1a#\n\nlist_value\xea\x01" +
-		"\x14\n\x12schemapb.ListValue\x1a'\n\fstruct_value\xea\x01\x16\n\x14schema" +
-		"pb.StructValue\x1a\x10\n\vbytes_value\x82\x02\x00")
+		"ATED\n\x19\n\x17J\x15ERROR_CODE_NOT_FINITE\n0\n\x19J\x17ERROR_CODE_" +
+		"LEN_MISMATCH\x1a\x13String constraints.\n\x1f\n\x1dJ\x1bERROR_COD" +
+		"E_MIN_LEN_VIOLATED\n\x1f\n\x1dJ\x1bERROR_CODE_MAX_LEN_VIOLA" +
+		"TED\n\x1f\n\x1dJ\x1bERROR_CODE_PATTERN_MISMATCH\n\x1e\n\x1cJ\x1aERROR_" +
+		"CODE_FORMAT_MISMATCH\n?\n\x1cJ\x1aERROR_CODE_PREFIX_MISM" +
+		"ATCH\x1a\x1fString/bytes affix constraints.\n\x1e\n\x1cJ\x1aERROR" +
+		"_CODE_SUFFIX_MISMATCH\n\xa8\x01\n\x1fJ\x1dERROR_CODE_UNSUPPORT" +
+		"ED_FORMAT\x1a\x84\x01The schema names a format this imple" +
+		"mentation does not support. Failing\nloudly is ma" +
+		"ndatory: a format may never be silently skipped." +
+		"\n6\n\x1fJ\x1dERROR_CODE_CHOICE_NOT_ALLOWED\x1a\x13Choice cons" +
+		"traints.\n4\n\x1fJ\x1dERROR_CODE_MIN_ITEMS_VIOLATED\x1a\x11Lis" +
+		"t constraints.\n!\n\x1fJ\x1dERROR_CODE_MAX_ITEMS_VIOLATE" +
+		"D\n\x19\n\x17J\x15ERROR_CODE_NOT_UNIQUE\n\"\n J\x1eERROR_CODE_LIS" +
+		"T_COUNT_MISMATCH\n5\n!J\x1fERROR_CODE_MIN_ENTRIES_VIO" +
+		"LATED\x1a\x10Map constraints.\n#\n!J\x1fERROR_CODE_MAX_ENTR" +
+		"IES_VIOLATED\n?\n$J\"ERROR_CODE_MIN_PROPERTIES_VIOL" +
+		"ATED\x1a\x17Form-level constraints.\n&\n$J\"ERROR_CODE_MA" +
+		"X_PROPERTIES_VIOLATED\n2\n\"J ERROR_CODE_DISCRIMINA" +
+		"TOR_MISSING\x1a\fComposition.\n\x1e\n\x1cJ\x1aERROR_CODE_UNKNOW" +
+		"N_VARIANT\n\x1a\n\x18J\x16ERROR_CODE_UNKNOWN_REF\n`\n\x1fJ\x1dERROR" +
+		"_CODE_INVALID_FIELD_MASK\x1a=The update mask is abs" +
+		"ent, empty or contains an invalid path.\n(\n\x1aJ\x18ERR" +
+		"OR_CODE_RULE_VIOLATED\x1a\nCEL layer.\n\x19\n\x17J\x15ERROR_COD" +
+		"E_EXPR_ERROR\n\xa5\x01\n\x1bJ\x19ERROR_CODE_INVALID_SCHEMA\x1a\x85\x01S" +
+		"chema descriptor itself is malformed (bad identi" +
+		"ty, no kind chosen,\ncomputed-field cycle, invali" +
+		"d CEL/Mustache/pattern source, ...).\x1a\xa4\x01\n\bexpecte" +
+		"d\x12\x84\x01The constraint boundary that was violated (m" +
+		"in/max/const/pattern/allowed\nset/...), as a cano" +
+		"nical Value. Absent when not applicable.\xea\x01\x10\n\x0esch" +
+		"emapb.Value\x1a\x87\x01\n\x06actual\x12jThe offending value, can" +
+		"onical form. Absent when not applicable; MASKED\n" +
+		"(absent) for fields marked secret.\xea\x01\x10\n\x0eschemapb." +
+		"Value\x1a\x92\x01\n\nconstraint\x12\x81\x01Name of the structured co" +
+		"nstraint that failed (\"gte\", \"pattern\",\n\"min_ite" +
+		"ms\", ...). Empty for CEL-rule and schema-level f" +
+		"ailures.j\x00\x1aO\n\x04expr\x12EFor CEL failures: the source" +
+		" expression that was violated or errored.j\x00\x1aE\n\ar" +
+		"ule_id\x128Id of the authored rule that failed, if " +
+		"it declared one.j\x00\x1a\xee\x01\n\bseverity\x12@Severity; defau" +
+		"lts to ERROR. WARNING errors do not block submit" +
+		".r\x9f\x01\n2\n\x16J\x14SEVERITY_UNSPECIFIED\x1a\x18Unset: treated a" +
+		"s ERROR.\n\"\n\x10J\x0eSEVERITY_ERROR\x1a\x0eBlocks submit.\nE\n\x12" +
+		"J\x10SEVERITY_WARNING\x1a/Surfaced to the user but doe" +
+		"s not block submit.\x1a\x8b\x01\n\amessage\x12~Human-readable " +
+		"message rendered from the code's ErrorSpec templ" +
+		"ate.\nInformative only — NOT part of the confor" +
+		"mance contract.j\x00\x1ah\n\rpath_segments\x123Structured c" +
+		"ounterpart of path; empty for the root.\x8a\x01!\n\x1f\n\x04it" +
+		"em\xea\x01\x16\n\x14schemapb.PathSegment\x1a\x83\x01\n\x03key\x12zTrue when t" +
+		"he failure concerns the map KEY that ends path (" +
+		"see\nSchema.Field.Map.key_field), not the value s" +
+		"tored under it.b\x00J\xc2\x03\n\x19schemapb.ValidationResult\x12" +
+		"\xa4\x03\n\x1c\n\bschemapb\x12\x10ValidationResult\x12>ValidationResu" +
+		"lt is the complete outcome of validating a form." +
+		"\x1au\n\x06errors\x12CAll failures, in the spec's determin" +
+		"istic order. Empty means valid.\x8a\x01%\n#\n\x04item\xea\x01\x1a\n\x18s" +
+		"chemapb.ValidationError\x1a\xcc\x01\n\x06schema\x12\xa5\x01Identity of" +
+		" the schema the value was validated against. Set" +
+		" by typed\nmessage validators (protoc-gen-schemap" +
+		"b); engine-level Validate on\nplain values leaves" +
+		" it unset.\xea\x01\x19\n\x17schemapb.SchemaIdentityJ\xf4\t\n\x0eschem" +
+		"apb.Value\x12\xe1\t\n\x11\n\bschemapb\x12\x05Value\x12\x96\aValue is the t" +
+		"yped value container for schemapb. It replaces\ng" +
+		"oogle.protobuf.Value (a JSON model where every n" +
+		"umber is a double) so that\ninteger kinds keep fu" +
+		"ll 64-bit precision across languages.\n\nMapping t" +
+		"o CEL types is 1:1 and defined by the spec:\nint3" +
+		"2/int64   -> int        uint32/uint64 -> uint\nfl" +
+		"oat/double  -> double     bool          -> bool\n" +
+		"string        -> string     duration      -> goo" +
+		"gle.protobuf.Duration\ntimestamp     -> google.pr" +
+		"otobuf.Timestamp\nlist          -> list       str" +
+		"uct        -> map\nnull          -> null       by" +
+		"tes         -> bytes\n\nIn protoJSON, int64/uint64" +
+		" serialise as strings (standard protobuf JSON\nma" +
+		"pping), so JavaScript clients keep precision via" +
+		" bigint.\n\nCanonical form (REQUIRED for conforman" +
+		"ce): a value stored for a field MUST\nuse the var" +
+		"iant matching the field's declared kind — e.g." +
+		" an Int64 field's\nvalue is always `int64_value`," +
+		" never `int32_value`, even when it fits.\x1a\x1e\n\nnull" +
+		"_valuer\x10\n\x0e\n\fJ\nNULL_VALUE\x1a\x0e\n\nbool_valueb\x00\x1a\x0f\n\vint3" +
+		"2_valueB\x00\x1a\x0f\n\vint64_valueJ\x00\x1a\x10\n\fuint32_valueR\x00\x1a\x10\n\f" +
+		"uint64_valueZ\x00\x1a\x0f\n\vfloat_value2\x00\x1a\x10\n\fdouble_value:" +
+		"\x00\x1a\x10\n\fstring_valuej\x00\x1a\x12\n\x0eduration_valuez\x00\x1a\x14\n\x0ftimes" +
+		"tamp_value\x82\x01\x00\x1a#\n\nlist_value\xea\x01\x14\n\x12schemapb.ListVal" +
+		"ue\x1a'\n\fstruct_value\xea\x01\x16\n\x14schemapb.StructValue\x1a\x10\n\vb" +
+		"ytes_value\x82\x02\x00")
 })
 
 // Validate validates x against its schemapb schema. It returns nil when

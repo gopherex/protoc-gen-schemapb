@@ -1,6 +1,6 @@
 # prost 0.14 generates proto2/proto3, not Editions.
 deps:
-  - github.com/gopherex/schemapb@v1.9.7
+  - github.com/gopherex/schemapb@v1.13.7
 generate:
   inputs:
     - directory: schemapb

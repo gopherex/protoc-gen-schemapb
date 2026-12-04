@@ -177,3 +177,21 @@ fn annotated_any_requires_the_type_url_declared_by_the_schema() {
     assert_eq!(result.errors.len(), 1);
     assert_eq!(result.errors[0].path, "payload");
 }
+
+#[test]
+fn generated_partial_update() {
+    let mut msg: UpdateSettingsRequest = read_message(
+        "conformance.v1.UpdateSettingsRequest",
+        serde_json::json!({ "settings": { "language": "ru" }, "updateMask": "language" }),
+    );
+    msg.validate().unwrap();
+    assert_eq!(msg.resolved().unwrap(), msg);
+    msg.update_mask.as_mut().unwrap().paths = vec!["unknown".into()];
+    let result = msg.validation_result().unwrap();
+    assert_eq!(result.errors.len(), 1);
+    assert_eq!(result.errors[0].path, "update_mask");
+    assert_eq!(
+        result.errors[0].code(),
+        schemapb::ErrorCode::InvalidFieldMask
+    );
+}

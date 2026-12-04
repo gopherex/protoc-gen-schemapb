@@ -176,6 +176,11 @@
                 }
               },
               {
+                "value": {
+                  "stringValue": "ERROR_CODE_NOT_FINITE"
+                }
+              },
+              {
                 "description": "String constraints.",
                 "value": {
                   "stringValue": "ERROR_CODE_LEN_MISMATCH"
@@ -281,6 +286,12 @@
               {
                 "value": {
                   "stringValue": "ERROR_CODE_UNKNOWN_REF"
+                }
+              },
+              {
+                "description": "The update mask is absent, empty or contains an invalid path.",
+                "value": {
+                  "stringValue": "ERROR_CODE_INVALID_FIELD_MASK"
                 }
               },
               {

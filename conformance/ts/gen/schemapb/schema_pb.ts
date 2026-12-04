@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file schemapb/schema.proto.
  */
 export const file_schemapb_schema: GenFile = /*@__PURE__*/
-  fileDesc("ChVzY2hlbWFwYi9zY2hlbWEucHJvdG8SCHNjaGVtYXBiIs0xCgZTY2hlbWESJAoCaWQYASABKAsyGC5zY2hlbWFwYi5TY2hlbWFJZGVudGl0eRIYCgtkZXNjcmlwdGlvbhgCIAEoCUgAiAEBEiYKBmZpZWxkcxgDIAMoCzIWLnNjaGVtYXBiLlNjaGVtYS5GaWVsZBIqCgVydWxlcxgEIAMoCzIbLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5SdWxlEg4KBnN0cmljdBgFIAEoCBIbCg5taW5fcHJvcGVydGllcxgGIAEoBEgBiAEBEhsKDm1heF9wcm9wZXJ0aWVzGAcgASgESAKIAQESDgoGY29lcmNlGAggASgIEigKBGRlZnMYCSADKAsyGi5zY2hlbWFwYi5TY2hlbWEuRGVmc0VudHJ5EjIKCXRlbXBsYXRlcxgKIAMoCzIfLnNjaGVtYXBiLlNjaGVtYS5UZW1wbGF0ZXNFbnRyeRrPLQoFRmllbGQSDAoEbmFtZRgBIAEoCRIYCgtkZXNjcmlwdGlvbhgCIAEoCUgBiAEBEhAKCG51bGxhYmxlGAMgASgIEhAKCHJlcXVpcmVkGAQgASgIEioKBXJ1bGVzGAUgAygLMhsuc2NoZW1hcGIuU2NoZW1hLkZpZWxkLlJ1bGUSLQoFZmxvYXQYBiABKAsyHC5zY2hlbWFwYi5TY2hlbWEuRmllbGQuRmxvYXRIABIvCgZkb3VibGUYByABKAsyHS5zY2hlbWFwYi5TY2hlbWEuRmllbGQuRG91YmxlSAASLQoFaW50MzIYCCABKAsyHC5zY2hlbWFwYi5TY2hlbWEuRmllbGQuSW50MzJIABItCgVpbnQ2NBgJIAEoCzIcLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5JbnQ2NEgAEi8KBnVpbnQzMhgKIAEoCzIdLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5VSW50MzJIABIvCgZ1aW50NjQYCyABKAsyHS5zY2hlbWFwYi5TY2hlbWEuRmllbGQuVUludDY0SAASKwoEYm9vbBgMIAEoCzIbLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5Cb29sSAASLwoGc3RyaW5nGA0gASgLMh0uc2NoZW1hcGIuU2NoZW1hLkZpZWxkLlN0cmluZ0gAEi8KBmNob2ljZRgOIAEoCzIdLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5DaG9pY2VIABIzCghkdXJhdGlvbhgPIAEoCzIfLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5EdXJhdGlvbkgAEjUKCXRpbWVzdGFtcBgQIAEoCzIgLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5UaW1lc3RhbXBIABIrCgRsaXN0GBEgASgLMhsuc2NoZW1hcGIuU2NoZW1hLkZpZWxkLkxpc3RIABIvCgZvYmplY3QYEiABKAsyHS5zY2hlbWFwYi5TY2hlbWEuRmllbGQuT2JqZWN0SAASMwoIY29tcHV0ZWQYEyABKAsyHy5zY2hlbWFwYi5TY2hlbWEuRmllbGQuQ29tcHV0ZWRIABIuCgZvbmVfb2YYHCABKAsyHC5zY2hlbWFwYi5TY2hlbWEuRmllbGQuT25lT2ZIABIpCgNyZWYYHSABKAsyGi5zY2hlbWFwYi5TY2hlbWEuRmllbGQuUmVmSAASKQoDbWFwGB8gASgLMhouc2NoZW1hcGIuU2NoZW1hLkZpZWxkLk1hcEgAEi0KBWJ5dGVzGCAgASgLMhwuc2NoZW1hcGIuU2NoZW1hLkZpZWxkLkJ5dGVzSAASKwoEanNvbhghIAEoCzIbLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5Kc29uSAASEQoJaW1tdXRhYmxlGBQgASgIEhIKBWdyb3VwGBUgASgJSAKIAQESEQoEdW5pdBgWIAEoCUgDiAEBEhIKBXRpdGxlGBcgASgJSASIAQESEgoKZGVwcmVjYXRlZBgYIAEoCBIhCghleGFtcGxlcxgZIAMoCzIPLnNjaGVtYXBiLlZhbHVlEg4KBnNlY3JldBgaIAEoCBIWCglub3JtYWxpemUYGyABKAlIBYgBARIRCgR3aGVuGB4gASgJSAaIAQESPAoLYW5ub3RhdGlvbnMYIiADKAsyJy5zY2hlbWFwYi5TY2hlbWEuRmllbGQuQW5ub3RhdGlvbnNFbnRyeRrxAQoFRmxvYXQSFAoHZGVmYXVsdBgBIAEoAkgAiAEBEhIKBWNvbnN0GAIgASgCSAGIAQESDwoCZ3QYAyABKAJIAogBARIQCgNndGUYBCABKAJIA4gBARIPCgJsdBgFIAEoAkgEiAEBEhAKA2x0ZRgGIAEoAkgFiAEBEgoKAmlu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IAEoDEgFiAEBEhMKBnN1ZmZpeBgHIAEoDEgGiAEBEgoKAmluGAggAygMEg4KBm5vdF9pbhgJIAMoDEIKCghfZGVmYXVsdEIICgZfY29uc3RCBgoEX2xlbkIKCghfbWluX2xlbkIKCghfbWF4X2xlbkIJCgdfcHJlZml4QgkKB19zdWZmaXgaOQoESnNvbhIlCgdkZWZhdWx0GAEgASgLMg8uc2NoZW1hcGIuVmFsdWVIAIgBAUIKCghfZGVmYXVsdBqOAgoGQ2hvaWNlEjUKB29wdGlvbnMYASADKAsyJC5zY2hlbWFwYi5TY2hlbWEuRmllbGQuQ2hvaWNlLk9wdGlvbhIlCgdkZWZhdWx0GAIgASgLMg8uc2NoZW1hcGIuVmFsdWVIAIgBARIMCgRvcGVuGAMgASgIEhkKDG9wdGlvbnNfZXhwchgEIAEoCUgBiAEBGmAKBk9wdGlvbhIeCgV2YWx1ZRgBIAEoCzIPLnNjaGVtYXBiLlZhbHVlEg0KBWxhYmVsGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhIKCmRlcHJlY2F0ZWQYBCABKAhCCgoIX2RlZmF1bHRCDwoNX29wdGlvbnNfZXhwchqXAgoIRHVyYXRpb24SLwoHZGVmYXVsdBgBIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbkgAiAEBEioKAmd0GAIgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uSAGIAQESKwoDZ3RlGAMgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uSAKIAQESKgoCbHQYBCABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb25IA4gBARIrCgNsdGUYBSABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb25IBIgBAUIKCghfZGVmYXVsdEIFCgNfZ3RCBgoEX2d0ZUIFCgNfbHRCBgoEX2x0ZRqdAgoJVGltZXN0YW1wEjAKB2RlZmF1bHQYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESKwoCZ3QYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAGIAQESLAoDZ3RlGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgCiAEBEisKAmx0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgDiAEBEiwKA2x0ZRgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIBIgBAUIKCghfZGVmYXVsdEIFCgNfZ3RCBgoEX2d0ZUIFCgNfbHRCBgoEX2x0ZRqxAQoETGlzdBIlCgVpdGVtcxgBIAMoCzIWLnNjaGVtYXBiLlNjaGVtYS5GaWVsZBIWCgltaW5faXRlbXMYAiABKARIAIgBARIWCgltYXhfaXRlbXMYAyABKARIAYgBARIOCgZ1bmlxdWUYBCABKAgSFwoKY291bnRfZXhwchgFIAEoCUgCiAEBQgwKCl9taW5faXRlbXNCDAoKX21heF9pdGVtc0INCgtfY291bnRfZXhwchpzCgZPYmplY3QSJQoGc2NoZW1hGAEgASgLMhAuc2NoZW1hcGIuU2NoZW1hSACIAQESKwoHZGVmYXVsdBgCIAEoCzIVLnNjaGVtYXBiLlN0cnVjdFZhbHVlSAGIAQFCCQoHX3NjaGVtYUIKCghfZGVmYXVsdBqXAgoDTWFwEisKDHZhbHVlX3NjaGVtYRgBIAEoCzIQLnNjaGVtYXBiLlNjaGVtYUgAiAEBEhgKC21pbl9lbnRyaWVzGAIgASgESAGIAQESGAoLbWF4X2VudHJpZXMYAyABKARIAogBARIwCgt2YWx1ZV9maWVsZBgEIAEoCzIWLnNjaGVtYXBiLlNjaGVtYS5GaWVsZEgDiAEBEi4KCWtleV9maWVsZBgFIAEoCzIWLnNjaGVtYXBiLlNjaGVtYS5GaWVsZEgEiAEBQg8KDV92YWx1ZV9zY2hlbWFCDgoMX21pbl9lbnRyaWVzQg4KDF9tYXhfZW50cmllc0IOCgxfdmFsdWVfZmllbGRCDAoKX2tleV9maWVsZBpbCghDb21wdXRlZBIMCgRleHByGAEgASgJEjYKBnJlc3VsdBgCIAEoDjIhLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5SZXN1bHRUeXBlSACIAQFCCQoHX3Jlc3VsdBqCAQoEUnVsZRIMCgRleHByGAEgASgJEg8KB21lc3NhZ2UYAiABKAkSDwoCaWQYAyABKAlIAIgBARI2CghzZXZlcml0eRgEIAEoDjIfLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5TZXZlcml0eUgBiAEBQgUKA19pZEILCglfc2V2ZXJpdHkanwEKBU9uZU9mEhUKDWRpc2NyaW1pbmF0b3IYASABKAkSPAoIdmFyaWFudHMYAiADKAsyKi5zY2hlbWFwYi5TY2hlbWEuRmllbGQuT25lT2YuVmFyaWFudHNFbnRyeRpBCg1WYXJpYW50c0VudHJ5EgsKA2tleRgBIAEoCRIfCgV2YWx1ZRgCIAEoCzIQLnNjaGVtYXBiLlNjaGVtYToCOAEagAEKA1JlZhIOCgRuYW1lGAEgASgJSAASJgoCaWQYAiABKAsyGC5zY2hlbWFwYi5TY2hlbWFJZGVudGl0eUgAEisKB2RlZmF1bHQYAyABKAsyFS5zY2hlbWFwYi5TdHJ1Y3RWYWx1ZUgBiAEBQggKBnRhcmdldEIKCghfZGVmYXVsdBpDChBBbm5vdGF0aW9uc0VudHJ5EgsKA2tleRgBIAEoCRIeCgV2YWx1ZRgCIAEoCzIPLnNjaGVtYXBiLlZhbHVlOgI4ASKAAgoKUmVzdWx0VHlwZRIbChdSRVNVTFRfVFlQRV9VTlNQRUNJRklFRBAAEhYKElJFU1VMVF9UWVBFX0RPVUJMRRABEhUKEVJFU1VMVF9UWVBFX0lOVDY0EAISFgoSUkVTVUxUX1RZUEVfVUlOVDY0EAMSFAoQUkVTVUxUX1RZUEVfQk9PTBAEEhYKElJFU1VMVF9UWVBFX1NUUklORxAFEhgKFFJFU1VMVF9UWVBFX0RVUkFUSU9OEAYSGQoVUkVTVUxUX1RZUEVfVElNRVNUQU1QEAcSFQoRUkVTVUxUX1RZUEVfQllURVMQCBIUChBSRVNVTFRfVFlQRV9KU09OEAkiTgoIU2V2ZXJpdHkSGAoUU0VWRVJJVFlfVU5TUEVDSUZJRUQQABISCg5TRVZFUklUWV9FUlJPUhABEhQKEFNFVkVSSVRZX1dBUk5JTkcQAkIGCgRraW5kQg4KDF9kZXNjcmlwdGlvbkIICgZfZ3JvdXBCBwoFX3VuaXRCCAoGX3RpdGxlQgwKCl9ub3JtYWxpemVCBwoFX3doZW4aPQoJRGVmc0VudHJ5EgsKA2tleRgBIAEoCRIfCgV2YWx1ZRgCIAEoCzIQLnNjaGVtYXBiLlNjaGVtYToCOAEaMAoOVGVtcGxhdGVzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIOCgxfZGVzY3JpcHRpb25CEQoPX21pbl9wcm9wZXJ0aWVzQhEKD19tYXhfcHJvcGVydGllcyJCCg5TY2hlbWFJZGVudGl0eRIRCgluYW1lc3BhY2UYASABKAkSDAoEbmFtZRgCIAEoCRIPCgd2ZXJzaW9uGAMgASgJQipaKGdpdGh1Yi5jb20vZ29waGVyZXgvc2NoZW1hcGIvZ28vc2NoZW1hcGJiBnByb3RvMw", [file_google_protobuf_duration, file_google_protobuf_timestamp, file_schemapb_value]);
+  fileDesc("ChVzY2hlbWFwYi9zY2hlbWEucHJvdG8SCHNjaGVtYXBiIo8yCgZTY2hlbWESJAoCaWQYASABKAsyGC5zY2hlbWFwYi5TY2hlbWFJZGVudGl0eRIYCgtkZXNjcmlwdGlvbhgCIAEoCUgAiAEBEiYKBmZpZWxkcxgDIAMoCzIWLnNjaGVtYXBiLlNjaGVtYS5GaWVsZBIqCgVydWxlcxgEIAMoCzIbLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5SdWxlEg4KBnN0cmljdBgFIAEoCBIbCg5taW5fcHJvcGVydGllcxgGIAEoBEgBiAEBEhsKDm1heF9wcm9wZXJ0aWVzGAcgASgESAKIAQESDgoGY29lcmNlGAggASgIEigKBGRlZnMYCSADKAsyGi5zY2hlbWFwYi5TY2hlbWEuRGVmc0VudHJ5EjIKCXRlbXBsYXRlcxgKIAMoCzIfLnNjaGVtYXBiLlNjaGVtYS5UZW1wbGF0ZXNFbnRyeRqRLgoFRmllbGQSDAoEbmFtZRgBIAEoCRIYCgtkZXNjcmlwdGlvbhgCIAEoCUgBiAEBEhAKCG51bGxhYmxlGAMgASgIEhAKCHJlcXVpcmVkGAQgASgIEioKBXJ1bGVzGAUgAygLMhsuc2NoZW1hcGIuU2NoZW1hLkZpZWxkLlJ1bGUSLQoFZmxvYXQYBiABKAsyHC5zY2hlbWFwYi5TY2hlbWEuRmllbGQuRmxvYXRIABIvCgZkb3VibGUYByABKAsyHS5zY2hlbWFwYi5TY2hlbWEuRmllbGQuRG91YmxlSAASLQoFaW50MzIYCCABKAsyHC5zY2hlbWFwYi5TY2hlbWEuRmllbGQuSW50MzJIABItCgVpbnQ2NBgJIAEoCzIcLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5JbnQ2NEgAEi8KBnVpbnQzMhgKIAEoCzIdLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5VSW50MzJIABIvCgZ1aW50NjQYCyABKAsyHS5zY2hlbWFwYi5TY2hlbWEuRmllbGQuVUludDY0SAASKwoEYm9vbBgMIAEoCzIbLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5Cb29sSAASLwoGc3RyaW5nGA0gASgLMh0uc2NoZW1hcGIuU2NoZW1hLkZpZWxkLlN0cmluZ0gAEi8KBmNob2ljZRgOIAEoCzIdLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5DaG9pY2VIABIzCghkdXJhdGlvbhgPIAEoCzIfLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5EdXJhdGlvbkgAEjUKCXRpbWVzdGFtcBgQIAEoCzIgLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5UaW1lc3RhbXBIABIrCgRsaXN0GBEgASgLMhsuc2NoZW1hcGIuU2NoZW1hLkZpZWxkLkxpc3RIABIvCgZvYmplY3QYEiABKAsyHS5zY2hlbWFwYi5TY2hlbWEuRmllbGQuT2JqZWN0SAASMwoIY29tcHV0ZWQYEyABKAsyHy5zY2hlbWFwYi5TY2hlbWEuRmllbGQuQ29tcHV0ZWRIABIuCgZvbmVfb2YYHCABKAsyHC5zY2hlbWFwYi5TY2hlbWEuRmllbGQuT25lT2ZIABIpCgNyZWYYHSABKAsyGi5zY2hlbWFwYi5TY2hlbWEuRmllbGQuUmVmSAASKQoDbWFwGB8gASgLMhouc2NoZW1hcGIuU2NoZW1hLkZpZWxkLk1hcEgAEi0KBWJ5dGVzGCAgASgLMhwuc2NoZW1hcGIuU2NoZW1hLkZpZWxkLkJ5dGVzSAASKwoEanNvbhghIAEoCzIbLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5Kc29uSAASEQoJaW1tdXRhYmxlGBQgASgIEhIKBWdyb3VwGBUgASgJSAKIAQESEQoEdW5pdBgWIAEoCUgDiAEBEhIKBXRpdGxlGBcgASgJSASIAQESEgoKZGVwcmVjYXRlZBgYIAEoCBIhCghleGFtcGxlcxgZIAMoCzIPLnNjaGVtYXBiLlZhbHVlEg4KBnNlY3JldBgaIAEoCBIWCglub3JtYWxpemUYGyABKAlIBYgBARIRCgR3aGVuGB4gASgJSAaIAQESPAoLYW5ub3RhdGlvbnMYIiADKAsyJy5zY2hlbWFwYi5TY2hlbWEuRmllbGQuQW5ub3RhdGlvbnNFbnRyeRIUCgdtYXNrX29mGCMgASgJSAeIAQEagQIKBUZsb2F0EhQKB2RlZmF1bHQYASABKAJIAIgBARISCgVjb25zdBgCIAEoAkgBiAEBEg8KAmd0GAMgASgCSAKIAQESEAoDZ3RlGAQgASgCSAOIAQESDwoCbHQYBSABKAJIBIgBARIQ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CgdtaW5fbGVuGAQgASgESAOIAQESFAoHbWF4X2xlbhgFIAEoBEgEiAEBEhMKBnByZWZpeBgGIAEoDEgFiAEBEhMKBnN1ZmZpeBgHIAEoDEgGiAEBEgoKAmluGAggAygMEg4KBm5vdF9pbhgJIAMoDEIKCghfZGVmYXVsdEIICgZfY29uc3RCBgoEX2xlbkIKCghfbWluX2xlbkIKCghfbWF4X2xlbkIJCgdfcHJlZml4QgkKB19zdWZmaXgaOQoESnNvbhIlCgdkZWZhdWx0GAEgASgLMg8uc2NoZW1hcGIuVmFsdWVIAIgBAUIKCghfZGVmYXVsdBqOAgoGQ2hvaWNlEjUKB29wdGlvbnMYASADKAsyJC5zY2hlbWFwYi5TY2hlbWEuRmllbGQuQ2hvaWNlLk9wdGlvbhIlCgdkZWZhdWx0GAIgASgLMg8uc2NoZW1hcGIuVmFsdWVIAIgBARIMCgRvcGVuGAMgASgIEhkKDG9wdGlvbnNfZXhwchgEIAEoCUgBiAEBGmAKBk9wdGlvbhIeCgV2YWx1ZRgBIAEoCzIPLnNjaGVtYXBiLlZhbHVlEg0KBWxhYmVsGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhIKCmRlcHJlY2F0ZWQYBCABKAhCCgoIX2RlZmF1bHRCDwoNX29wdGlvbnNfZXhwchqXAgoIRHVyYXRpb24SLwoHZGVmYXVsdBgBIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbkgAiAEBEioKAmd0GAIgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uSAGIAQESKwoDZ3RlGAMgASgLMhkuZ29vZ2xlLnByb3RvYnVmLkR1cmF0aW9uSAKIAQESKgoCbHQYBCABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb25IA4gBARIrCgNsdGUYBSABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb25IBIgBAUIKCghfZGVmYXVsdEIFCgNfZ3RCBgoEX2d0ZUIFCgNfbHRCBgoEX2x0ZRqdAgoJVGltZXN0YW1wEjAKB2RlZmF1bHQYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESKwoCZ3QYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAGIAQESLAoDZ3RlGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgCiAEBEisKAmx0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgDiAEBEiwKA2x0ZRgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIBIgBAUIKCghfZGVmYXVsdEIFCgNfZ3RCBgoEX2d0ZUIFCgNfbHRCBgoEX2x0ZRqxAQoETGlzdBIlCgVpdGVtcxgBIAMoCzIWLnNjaGVtYXBiLlNjaGVtYS5GaWVsZBIWCgltaW5faXRlbXMYAiABKARIAIgBARIWCgltYXhfaXRlbXMYAyABKARIAYgBARIOCgZ1bmlxdWUYBCABKAgSFwoKY291bnRfZXhwchgFIAEoCUgCiAEBQgwKCl9taW5faXRlbXNCDAoKX21heF9pdGVtc0INCgtfY291bnRfZXhwchpzCgZPYmplY3QSJQoGc2NoZW1hGAEgASgLMhAuc2NoZW1hcGIuU2NoZW1hSACIAQESKwoHZGVmYXVsdBgCIAEoCzIVLnNjaGVtYXBiLlN0cnVjdFZhbHVlSAGIAQFCCQoHX3NjaGVtYUIKCghfZGVmYXVsdBqXAgoDTWFwEisKDHZhbHVlX3NjaGVtYRgBIAEoCzIQLnNjaGVtYXBiLlNjaGVtYUgAiAEBEhgKC21pbl9lbnRyaWVzGAIgASgESAGIAQESGAoLbWF4X2VudHJpZXMYAyABKARIAogBARIwCgt2YWx1ZV9maWVsZBgEIAEoCzIWLnNjaGVtYXBiLlNjaGVtYS5GaWVsZEgDiAEBEi4KCWtleV9maWVsZBgFIAEoCzIWLnNjaGVtYXBiLlNjaGVtYS5GaWVsZEgEiAEBQg8KDV92YWx1ZV9zY2hlbWFCDgoMX21pbl9lbnRyaWVzQg4KDF9tYXhfZW50cmllc0IOCgxfdmFsdWVfZmllbGRCDAoKX2tleV9maWVsZBpbCghDb21wdXRlZBIMCgRleHByGAEgASgJEjYKBnJlc3VsdBgCIAEoDjIhLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5SZXN1bHRUeXBlSACIAQFCCQoHX3Jlc3VsdBqCAQoEUnVsZRIMCgRleHByGAEgASgJEg8KB21lc3NhZ2UYAiABKAkSDwoCaWQYAyABKAlIAIgBARI2CghzZXZlcml0eRgEIAEoDjIfLnNjaGVtYXBiLlNjaGVtYS5GaWVsZC5TZXZlcml0eUgBiAEBQgUKA19pZEILCglfc2V2ZXJpdHkanwEKBU9uZU9mEhUKDWRpc2NyaW1pbmF0b3IYASABKAkSPAoIdmFyaWFudHMYAiADKAsyKi5zY2hlbWFwYi5TY2hlbWEuRmllbGQuT25lT2YuVmFyaWFudHNFbnRyeRpBCg1WYXJpYW50c0VudHJ5EgsKA2tleRgBIAEoCRIfCgV2YWx1ZRgCIAEoCzIQLnNjaGVtYXBiLlNjaGVtYToCOAEagAEKA1JlZhIOCgRuYW1lGAEgASgJSAASJgoCaWQYAiABKAsyGC5zY2hlbWFwYi5TY2hlbWFJZGVudGl0eUgAEisKB2RlZmF1bHQYAyABKAsyFS5zY2hlbWFwYi5TdHJ1Y3RWYWx1ZUgBiAEBQggKBnRhcmdldEIKCghfZGVmYXVsdBpDChBBbm5vdGF0aW9uc0VudHJ5EgsKA2tleRgBIAEoCRIeCgV2YWx1ZRgCIAEoCzIPLnNjaGVtYXBiLlZhbHVlOgI4ASKAAgoKUmVzdWx0VHlwZRIbChdSRVNVTFRfVFlQRV9VTlNQRUNJRklFRBAAEhYKElJFU1VMVF9UWVBFX0RPVUJMRRABEhUKEVJFU1VMVF9UWVBFX0lOVDY0EAISFgoSUkVTVUxUX1RZUEVfVUlOVDY0EAMSFAoQUkVTVUxUX1RZUEVfQk9PTBAEEhYKElJFU1VMVF9UWVBFX1NUUklORxAFEhgKFFJFU1VMVF9UWVBFX0RVUkFUSU9OEAYSGQoVUkVTVUxUX1RZUEVfVElNRVNUQU1QEAcSFQoRUkVTVUxUX1RZUEVfQllURVMQCBIUChBSRVNVTFRfVFlQRV9KU09OEAkiTgoIU2V2ZXJpdHkSGAoUU0VWRVJJVFlfVU5TUEVDSUZJRUQQABISCg5TRVZFUklUWV9FUlJPUhABEhQKEFNFVkVSSVRZX1dBUk5JTkcQAkIGCgRraW5kQg4KDF9kZXNjcmlwdGlvbkIICgZfZ3JvdXBCBwoFX3VuaXRCCAoGX3RpdGxlQgwKCl9ub3JtYWxpemVCBwoFX3doZW5CCgoIX21hc2tfb2YaPQoJRGVmc0VudHJ5EgsKA2tleRgBIAEoCRIfCgV2YWx1ZRgCIAEoCzIQLnNjaGVtYXBiLlNjaGVtYToCOAEaMAoOVGVtcGxhdGVzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIOCgxfZGVzY3JpcHRpb25CEQoPX21pbl9wcm9wZXJ0aWVzQhEKD19tYXhfcHJvcGVydGllcyJCCg5TY2hlbWFJZGVudGl0eRIRCgluYW1lc3BhY2UYASABKAkSDAoEbmFtZRgCIAEoCRIPCgd2ZXJzaW9uGAMgASgJQipaKGdpdGh1Yi5jb20vZ29waGVyZXgvc2NoZW1hcGIvZ28vc2NoZW1hcGJiBnByb3RvMw", [file_google_protobuf_duration, file_google_protobuf_timestamp, file_schemapb_value]);
 
 /**
  *
@@ -46,21 +46,21 @@ export const file_schemapb_schema: GenFile = /*@__PURE__*/
 export type Schema = Message<"schemapb.Schema"> & {
   /**
    * Stable identity of this schema. Required: the validator rejects a schema
-   * whose id is unset or whose name is empty. 
+   * whose id is unset or whose name is empty.
    *
    * @generated from field: schemapb.SchemaIdentity id = 1;
    */
   id?: SchemaIdentity | undefined;
 
   /**
-   * Human description of the schema. 
+   * Human description of the schema.
    *
    * @generated from field: optional string description = 2;
    */
   description?: string | undefined;
 
   /**
-   * The fields that make up the form. 
+   * The fields that make up the form.
    *
    * @generated from field: repeated schemapb.Schema.Field fields = 3;
    */
@@ -69,7 +69,7 @@ export type Schema = Message<"schemapb.Schema"> & {
   /**
    * Form-wide invariant rules. `this` is bound to this schema's object:
    * the whole form at the root (same as `root`), the nested object when
-   * the schema is reached through Object/Ref/OneOf/Map. 
+   * the schema is reached through Object/Ref/OneOf/Map.
    *
    * @generated from field: repeated schemapb.Schema.Field.Rule rules = 4;
    */
@@ -85,14 +85,14 @@ export type Schema = Message<"schemapb.Schema"> & {
   strict: boolean;
 
   /**
-   * Minimum number of properties that must be present in the values map. 
+   * Minimum number of properties that must be present in the values map.
    *
    * @generated from field: optional uint64 min_properties = 6;
    */
   minProperties?: bigint | undefined;
 
   /**
-   * Maximum number of properties allowed in the values map. 
+   * Maximum number of properties allowed in the values map.
    *
    * @generated from field: optional uint64 max_properties = 7;
    */
@@ -178,7 +178,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
   name: string;
 
   /**
-   * Human description of the field. 
+   * Human description of the field.
    *
    * @generated from field: optional string description = 2;
    */
@@ -199,20 +199,20 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
   required: boolean;
 
   /**
-   * Cross-field CEL validation rules (`this` is bound to this field). 
+   * Cross-field CEL validation rules (`this` is bound to this field).
    *
    * @generated from field: repeated schemapb.Schema.Field.Rule rules = 5;
    */
   rules: Schema_Field_Rule[];
 
   /**
-   * The field kind; exactly one must be set. 
+   * The field kind; exactly one must be set.
    *
    * @generated from oneof schemapb.Schema.Field.kind
    */
   kind: {
     /**
-     * Float field. 
+     * Float field.
      *
      * @generated from field: schemapb.Schema.Field.Float float = 6;
      */
@@ -220,7 +220,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "float";
   } | {
     /**
-     * Double field. 
+     * Double field.
      *
      * @generated from field: schemapb.Schema.Field.Double double = 7;
      */
@@ -228,7 +228,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "double";
   } | {
     /**
-     * Int32 field. 
+     * Int32 field.
      *
      * @generated from field: schemapb.Schema.Field.Int32 int32 = 8;
      */
@@ -236,7 +236,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "int32";
   } | {
     /**
-     * Int64 field. 
+     * Int64 field.
      *
      * @generated from field: schemapb.Schema.Field.Int64 int64 = 9;
      */
@@ -244,7 +244,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "int64";
   } | {
     /**
-     * UInt32 field. 
+     * UInt32 field.
      *
      * @generated from field: schemapb.Schema.Field.UInt32 uint32 = 10;
      */
@@ -252,7 +252,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "uint32";
   } | {
     /**
-     * UInt64 field. 
+     * UInt64 field.
      *
      * @generated from field: schemapb.Schema.Field.UInt64 uint64 = 11;
      */
@@ -260,7 +260,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "uint64";
   } | {
     /**
-     * Bool field. 
+     * Bool field.
      *
      * @generated from field: schemapb.Schema.Field.Bool bool = 12;
      */
@@ -268,7 +268,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "bool";
   } | {
     /**
-     * String field. 
+     * String field.
      *
      * @generated from field: schemapb.Schema.Field.String string = 13;
      */
@@ -276,7 +276,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "string";
   } | {
     /**
-     * Choice (closed value set) field. 
+     * Choice (closed value set) field.
      *
      * @generated from field: schemapb.Schema.Field.Choice choice = 14;
      */
@@ -284,7 +284,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "choice";
   } | {
     /**
-     * Duration field. 
+     * Duration field.
      *
      * @generated from field: schemapb.Schema.Field.Duration duration = 15;
      */
@@ -292,7 +292,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "duration";
   } | {
     /**
-     * Timestamp field. 
+     * Timestamp field.
      *
      * @generated from field: schemapb.Schema.Field.Timestamp timestamp = 16;
      */
@@ -300,7 +300,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "timestamp";
   } | {
     /**
-     * List field. 
+     * List field.
      *
      * @generated from field: schemapb.Schema.Field.List list = 17;
      */
@@ -308,7 +308,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "list";
   } | {
     /**
-     * Nested object field. 
+     * Nested object field.
      *
      * @generated from field: schemapb.Schema.Field.Object object = 18;
      */
@@ -316,7 +316,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "object";
   } | {
     /**
-     * Computed (derived) field. 
+     * Computed (derived) field.
      *
      * @generated from field: schemapb.Schema.Field.Computed computed = 19;
      */
@@ -324,7 +324,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "computed";
   } | {
     /**
-     * Discriminated union field. 
+     * Discriminated union field.
      *
      * @generated from field: schemapb.Schema.Field.OneOf one_of = 28;
      */
@@ -332,7 +332,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "oneOf";
   } | {
     /**
-     * Reference to a named definition in the root schema's defs. 
+     * Reference to a named definition in the root schema's defs.
      *
      * @generated from field: schemapb.Schema.Field.Ref ref = 29;
      */
@@ -340,7 +340,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "ref";
   } | {
     /**
-     * Free-key, typed-value map field. 
+     * Free-key, typed-value map field.
      *
      * @generated from field: schemapb.Schema.Field.Map map = 31;
      */
@@ -348,7 +348,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "map";
   } | {
     /**
-     * Bytes field. 
+     * Bytes field.
      *
      * @generated from field: schemapb.Schema.Field.Bytes bytes = 32;
      */
@@ -356,7 +356,7 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
     case: "bytes";
   } | {
     /**
-     * Free-form JSON value field. 
+     * Free-form JSON value field.
      *
      * @generated from field: schemapb.Schema.Field.Json json = 33;
      */
@@ -394,28 +394,28 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
   unit?: string | undefined;
 
   /**
-   * Informative human title for the field. Engine ignores it. 
+   * Informative human title for the field. Engine ignores it.
    *
    * @generated from field: optional string title = 23;
    */
   title?: string | undefined;
 
   /**
-   * If true, this field is deprecated; renderers may warn. Informative. 
+   * If true, this field is deprecated; renderers may warn. Informative.
    *
    * @generated from field: bool deprecated = 24;
    */
   deprecated: boolean;
 
   /**
-   * Example values for documentation/rendering. Purely informative. 
+   * Example values for documentation/rendering. Purely informative.
    *
    * @generated from field: repeated schemapb.Value examples = 25;
    */
   examples: Value[];
 
   /**
-   * If true, the value is sensitive (e.g. a password). Informative. 
+   * If true, the value is sensitive (e.g. a password). Informative.
    *
    * @generated from field: bool secret = 26;
    */
@@ -459,6 +459,15 @@ export type Schema_Field = Message<"schemapb.Schema.Field"> & {
    * @generated from field: map<string, schemapb.Value> annotations = 34;
    */
   annotations: { [key: string]: Value };
+
+  /**
+   * On a string-list field, names the sibling resource object whose
+   * validation and resolution are limited to the selected field paths.
+   * Empty masks are invalid. A standalone "*" selects the full resource.
+   *
+   * @generated from field: optional string mask_of = 35;
+   */
+  maskOf?: string | undefined;
 };
 
 /**
@@ -473,72 +482,81 @@ export const Schema_FieldSchema: GenMessage<Schema_Field> = /*@__PURE__*/
  * Float field kind and its single-field constraints.
  * gt = exclusive min (> 0), gte = inclusive min (>= 1).
  * lt = exclusive max, lte = inclusive max.
+ * A bound holds only when its comparison is true: NaN violates every
+ * bound, an infinity only the bound on its side. finite rejects both.
  *
  * @generated from message schemapb.Schema.Field.Float
  */
 export type Schema_Field_Float = Message<"schemapb.Schema.Field.Float"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional float default = 1;
    */
   default?: number | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional float const = 2;
    */
   const?: number | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional float gt = 3;
    */
   gt?: number | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional float gte = 4;
    */
   gte?: number | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional float lt = 5;
    */
   lt?: number | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional float lte = 6;
    */
   lte?: number | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated float in = 7;
    */
   in: number[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated float not_in = 8;
    */
   notIn: number[];
 
   /**
-   * Divisibility: quotient value/multiple_of must be whole. 
+   * Divisibility: quotient value/multiple_of must be whole.
    *
    * @generated from field: optional float multiple_of = 9;
    */
   multipleOf?: number | undefined;
+
+  /**
+   * Value must be finite: NaN and ±Inf are rejected.
+   *
+   * @generated from field: bool finite = 10;
+   */
+  finite: boolean;
 };
 
 /**
@@ -549,73 +567,80 @@ export const Schema_Field_FloatSchema: GenMessage<Schema_Field_Float> = /*@__PUR
   messageDesc(file_schemapb_schema, 0, 0, 0);
 
 /**
- * Double field kind and its single-field constraints. 
+ * Double field kind and its single-field constraints (bounds as Float).
  *
  * @generated from message schemapb.Schema.Field.Double
  */
 export type Schema_Field_Double = Message<"schemapb.Schema.Field.Double"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional double default = 1;
    */
   default?: number | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional double const = 2;
    */
   const?: number | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional double gt = 3;
    */
   gt?: number | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional double gte = 4;
    */
   gte?: number | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional double lt = 5;
    */
   lt?: number | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional double lte = 6;
    */
   lte?: number | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated double in = 7;
    */
   in: number[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated double not_in = 8;
    */
   notIn: number[];
 
   /**
-   * Divisibility: quotient value/multiple_of must be whole. 
+   * Divisibility: quotient value/multiple_of must be whole.
    *
    * @generated from field: optional double multiple_of = 9;
    */
   multipleOf?: number | undefined;
+
+  /**
+   * Value must be finite: NaN and ±Inf are rejected.
+   *
+   * @generated from field: bool finite = 10;
+   */
+  finite: boolean;
 };
 
 /**
@@ -626,69 +651,69 @@ export const Schema_Field_DoubleSchema: GenMessage<Schema_Field_Double> = /*@__P
   messageDesc(file_schemapb_schema, 0, 0, 1);
 
 /**
- * Int32 field kind and its single-field constraints. 
+ * Int32 field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.Int32
  */
 export type Schema_Field_Int32 = Message<"schemapb.Schema.Field.Int32"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional int32 default = 1;
    */
   default?: number | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional int32 const = 2;
    */
   const?: number | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional int32 gt = 3;
    */
   gt?: number | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional int32 gte = 4;
    */
   gte?: number | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional int32 lt = 5;
    */
   lt?: number | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional int32 lte = 6;
    */
   lte?: number | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated int32 in = 7;
    */
   in: number[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated int32 not_in = 8;
    */
   notIn: number[];
 
   /**
-   * Divisibility: value % multiple_of must be 0. 
+   * Divisibility: value % multiple_of must be 0.
    *
    * @generated from field: optional int32 multiple_of = 9;
    */
@@ -703,69 +728,69 @@ export const Schema_Field_Int32Schema: GenMessage<Schema_Field_Int32> = /*@__PUR
   messageDesc(file_schemapb_schema, 0, 0, 2);
 
 /**
- * Int64 field kind and its single-field constraints. 
+ * Int64 field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.Int64
  */
 export type Schema_Field_Int64 = Message<"schemapb.Schema.Field.Int64"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional int64 default = 1;
    */
   default?: bigint | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional int64 const = 2;
    */
   const?: bigint | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional int64 gt = 3;
    */
   gt?: bigint | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional int64 gte = 4;
    */
   gte?: bigint | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional int64 lt = 5;
    */
   lt?: bigint | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional int64 lte = 6;
    */
   lte?: bigint | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated int64 in = 7;
    */
   in: bigint[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated int64 not_in = 8;
    */
   notIn: bigint[];
 
   /**
-   * Divisibility: value % multiple_of must be 0. 
+   * Divisibility: value % multiple_of must be 0.
    *
    * @generated from field: optional int64 multiple_of = 9;
    */
@@ -780,69 +805,69 @@ export const Schema_Field_Int64Schema: GenMessage<Schema_Field_Int64> = /*@__PUR
   messageDesc(file_schemapb_schema, 0, 0, 3);
 
 /**
- * UInt32 field kind and its single-field constraints. 
+ * UInt32 field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.UInt32
  */
 export type Schema_Field_UInt32 = Message<"schemapb.Schema.Field.UInt32"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional uint32 default = 1;
    */
   default?: number | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional uint32 const = 2;
    */
   const?: number | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional uint32 gt = 3;
    */
   gt?: number | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional uint32 gte = 4;
    */
   gte?: number | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional uint32 lt = 5;
    */
   lt?: number | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional uint32 lte = 6;
    */
   lte?: number | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated uint32 in = 7;
    */
   in: number[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated uint32 not_in = 8;
    */
   notIn: number[];
 
   /**
-   * Divisibility: value % multiple_of must be 0. 
+   * Divisibility: value % multiple_of must be 0.
    *
    * @generated from field: optional uint32 multiple_of = 9;
    */
@@ -857,69 +882,69 @@ export const Schema_Field_UInt32Schema: GenMessage<Schema_Field_UInt32> = /*@__P
   messageDesc(file_schemapb_schema, 0, 0, 4);
 
 /**
- * UInt64 field kind and its single-field constraints. 
+ * UInt64 field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.UInt64
  */
 export type Schema_Field_UInt64 = Message<"schemapb.Schema.Field.UInt64"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional uint64 default = 1;
    */
   default?: bigint | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional uint64 const = 2;
    */
   const?: bigint | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional uint64 gt = 3;
    */
   gt?: bigint | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional uint64 gte = 4;
    */
   gte?: bigint | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional uint64 lt = 5;
    */
   lt?: bigint | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional uint64 lte = 6;
    */
   lte?: bigint | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated uint64 in = 7;
    */
   in: bigint[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated uint64 not_in = 8;
    */
   notIn: bigint[];
 
   /**
-   * Divisibility: value % multiple_of must be 0. 
+   * Divisibility: value % multiple_of must be 0.
    *
    * @generated from field: optional uint64 multiple_of = 9;
    */
@@ -934,20 +959,20 @@ export const Schema_Field_UInt64Schema: GenMessage<Schema_Field_UInt64> = /*@__P
   messageDesc(file_schemapb_schema, 0, 0, 5);
 
 /**
- * Bool field kind. 
+ * Bool field kind.
  *
  * @generated from message schemapb.Schema.Field.Bool
  */
 export type Schema_Field_Bool = Message<"schemapb.Schema.Field.Bool"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional bool default = 1;
    */
   default?: boolean | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional bool const = 2;
    */
@@ -962,62 +987,62 @@ export const Schema_Field_BoolSchema: GenMessage<Schema_Field_Bool> = /*@__PURE_
   messageDesc(file_schemapb_schema, 0, 0, 6);
 
 /**
- * String field kind and its single-field constraints. 
+ * String field kind and its single-field constraints.
  *
  * @generated from message schemapb.Schema.Field.String
  */
 export type Schema_Field_String = Message<"schemapb.Schema.Field.String"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional string default = 1;
    */
   default?: string | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional string const = 2;
    */
   const?: string | undefined;
 
   /**
-   * Exact character (Unicode code point) length required. 
+   * Exact character (Unicode code point) length required.
    *
    * @generated from field: optional uint64 len = 3;
    */
   len?: bigint | undefined;
 
   /**
-   * Minimum character length. 
+   * Minimum character length.
    *
    * @generated from field: optional uint64 min_len = 4;
    */
   minLen?: bigint | undefined;
 
   /**
-   * Maximum character length. 
+   * Maximum character length.
    *
    * @generated from field: optional uint64 max_len = 5;
    */
   maxLen?: bigint | undefined;
 
   /**
-   * RE2 regular expression the value must match. 
+   * RE2 regular expression the value must match.
    *
    * @generated from field: optional string pattern = 6;
    */
   pattern?: string | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated string in = 7;
    */
   in: string[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated string not_in = 8;
    */
@@ -1052,69 +1077,69 @@ export const Schema_Field_StringSchema: GenMessage<Schema_Field_String> = /*@__P
 
 /**
  * Bytes field kind and its single-field constraints. Values travel as
- * protobuf bytes (base64 in protoJSON) and are CEL-native `bytes`. 
+ * protobuf bytes (base64 in protoJSON) and are CEL-native `bytes`.
  *
  * @generated from message schemapb.Schema.Field.Bytes
  */
 export type Schema_Field_Bytes = Message<"schemapb.Schema.Field.Bytes"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional bytes default = 1;
    */
   default?: Uint8Array | undefined;
 
   /**
-   * Value must equal exactly this. 
+   * Value must equal exactly this.
    *
    * @generated from field: optional bytes const = 2;
    */
   const?: Uint8Array | undefined;
 
   /**
-   * Exact byte length required. 
+   * Exact byte length required.
    *
    * @generated from field: optional uint64 len = 3;
    */
   len?: bigint | undefined;
 
   /**
-   * Minimum byte length. 
+   * Minimum byte length.
    *
    * @generated from field: optional uint64 min_len = 4;
    */
   minLen?: bigint | undefined;
 
   /**
-   * Maximum byte length. 
+   * Maximum byte length.
    *
    * @generated from field: optional uint64 max_len = 5;
    */
   maxLen?: bigint | undefined;
 
   /**
-   * Value must start with this prefix. 
+   * Value must start with this prefix.
    *
    * @generated from field: optional bytes prefix = 6;
    */
   prefix?: Uint8Array | undefined;
 
   /**
-   * Value must end with this suffix. 
+   * Value must end with this suffix.
    *
    * @generated from field: optional bytes suffix = 7;
    */
   suffix?: Uint8Array | undefined;
 
   /**
-   * Value must be one of these. 
+   * Value must be one of these.
    *
    * @generated from field: repeated bytes in = 8;
    */
   in: Uint8Array[];
 
   /**
-   * Value must not be any of these. 
+   * Value must not be any of these.
    *
    * @generated from field: repeated bytes not_in = 9;
    */
@@ -1139,7 +1164,7 @@ export const Schema_Field_BytesSchema: GenMessage<Schema_Field_Bytes> = /*@__PUR
  */
 export type Schema_Field_Json = Message<"schemapb.Schema.Field.Json"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional schemapb.Value default = 1;
    */
@@ -1166,14 +1191,14 @@ export const Schema_Field_JsonSchema: GenMessage<Schema_Field_Json> = /*@__PURE_
  */
 export type Schema_Field_Choice = Message<"schemapb.Schema.Field.Choice"> & {
   /**
-   * The static allowed set (and the renderer's option list). 
+   * The static allowed set (and the renderer's option list).
    *
    * @generated from field: repeated schemapb.Schema.Field.Choice.Option options = 1;
    */
   options: Schema_Field_Choice_Option[];
 
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional schemapb.Value default = 2;
    */
@@ -1210,34 +1235,34 @@ export const Schema_Field_ChoiceSchema: GenMessage<Schema_Field_Choice> = /*@__P
   messageDesc(file_schemapb_schema, 0, 0, 10);
 
 /**
- * One selectable option. 
+ * One selectable option.
  *
  * @generated from message schemapb.Schema.Field.Choice.Option
  */
 export type Schema_Field_Choice_Option = Message<"schemapb.Schema.Field.Choice.Option"> & {
   /**
-   * The value this option stands for (typed). 
+   * The value this option stands for (typed).
    *
    * @generated from field: schemapb.Value value = 1;
    */
   value?: Value | undefined;
 
   /**
-   * Human label for renderers; empty => display the value itself. 
+   * Human label for renderers; empty => display the value itself.
    *
    * @generated from field: string label = 2;
    */
   label: string;
 
   /**
-   * Human description of the option. 
+   * Human description of the option.
    *
    * @generated from field: string description = 3;
    */
   description: string;
 
   /**
-   * Renderers may hide or warn on deprecated options. 
+   * Renderers may hide or warn on deprecated options.
    *
    * @generated from field: bool deprecated = 4;
    */
@@ -1252,41 +1277,41 @@ export const Schema_Field_Choice_OptionSchema: GenMessage<Schema_Field_Choice_Op
   messageDesc(file_schemapb_schema, 0, 0, 10, 0);
 
 /**
- * Duration field kind with optional range bounds. 
+ * Duration field kind with optional range bounds.
  *
  * @generated from message schemapb.Schema.Field.Duration
  */
 export type Schema_Field_Duration = Message<"schemapb.Schema.Field.Duration"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional google.protobuf.Duration default = 1;
    */
   default?: Duration | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional google.protobuf.Duration gt = 2;
    */
   gt?: Duration | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional google.protobuf.Duration gte = 3;
    */
   gte?: Duration | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional google.protobuf.Duration lt = 4;
    */
   lt?: Duration | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional google.protobuf.Duration lte = 5;
    */
@@ -1301,41 +1326,41 @@ export const Schema_Field_DurationSchema: GenMessage<Schema_Field_Duration> = /*
   messageDesc(file_schemapb_schema, 0, 0, 11);
 
 /**
- * Timestamp field kind with optional range bounds. 
+ * Timestamp field kind with optional range bounds.
  *
  * @generated from message schemapb.Schema.Field.Timestamp
  */
 export type Schema_Field_Timestamp = Message<"schemapb.Schema.Field.Timestamp"> & {
   /**
-   * Default value used when the field is unset. 
+   * Default value used when the field is unset.
    *
    * @generated from field: optional google.protobuf.Timestamp default = 1;
    */
   default?: Timestamp | undefined;
 
   /**
-   * Exclusive minimum: value > gt. 
+   * Exclusive minimum: value > gt.
    *
    * @generated from field: optional google.protobuf.Timestamp gt = 2;
    */
   gt?: Timestamp | undefined;
 
   /**
-   * Inclusive minimum: value >= gte. 
+   * Inclusive minimum: value >= gte.
    *
    * @generated from field: optional google.protobuf.Timestamp gte = 3;
    */
   gte?: Timestamp | undefined;
 
   /**
-   * Exclusive maximum: value < lt. 
+   * Exclusive maximum: value < lt.
    *
    * @generated from field: optional google.protobuf.Timestamp lt = 4;
    */
   lt?: Timestamp | undefined;
 
   /**
-   * Inclusive maximum: value <= lte. 
+   * Inclusive maximum: value <= lte.
    *
    * @generated from field: optional google.protobuf.Timestamp lte = 5;
    */
@@ -1350,34 +1375,34 @@ export const Schema_Field_TimestampSchema: GenMessage<Schema_Field_Timestamp> = 
   messageDesc(file_schemapb_schema, 0, 0, 12);
 
 /**
- * List field kind: a repeated value described by its element field(s). 
+ * List field kind: a repeated value described by its element field(s).
  *
  * @generated from message schemapb.Schema.Field.List
  */
 export type Schema_Field_List = Message<"schemapb.Schema.Field.List"> & {
   /**
-   * Element field definition(s) describing list items. 
+   * Element field definition(s) describing list items.
    *
    * @generated from field: repeated schemapb.Schema.Field items = 1;
    */
   items: Schema_Field[];
 
   /**
-   * Minimum number of items. 
+   * Minimum number of items.
    *
    * @generated from field: optional uint64 min_items = 2;
    */
   minItems?: bigint | undefined;
 
   /**
-   * Maximum number of items. 
+   * Maximum number of items.
    *
    * @generated from field: optional uint64 max_items = 3;
    */
   maxItems?: bigint | undefined;
 
   /**
-   * If true, items must be unique. 
+   * If true, items must be unique.
    *
    * @generated from field: bool unique = 4;
    */
@@ -1407,13 +1432,13 @@ export const Schema_Field_ListSchema: GenMessage<Schema_Field_List> = /*@__PURE_
   messageDesc(file_schemapb_schema, 0, 0, 13);
 
 /**
- * Object field kind: a nested sub-form described by its own Schema. 
+ * Object field kind: a nested sub-form described by its own Schema.
  *
  * @generated from message schemapb.Schema.Field.Object
  */
 export type Schema_Field_Object = Message<"schemapb.Schema.Field.Object"> & {
   /**
-   * Nested object schema. 
+   * Nested object schema.
    *
    * @generated from field: optional schemapb.Schema schema = 1;
    */
@@ -1452,21 +1477,21 @@ export const Schema_Field_ObjectSchema: GenMessage<Schema_Field_Object> = /*@__P
 export type Schema_Field_Map = Message<"schemapb.Schema.Field.Map"> & {
   /**
    * Schema every map value must satisfy. Absent => values are accepted
-   * unvalidated (any object). Mutually exclusive with `value_field`. 
+   * unvalidated (any object). Mutually exclusive with `value_field`.
    *
    * @generated from field: optional schemapb.Schema value_schema = 1;
    */
   valueSchema?: Schema | undefined;
 
   /**
-   * Minimum number of entries. 
+   * Minimum number of entries.
    *
    * @generated from field: optional uint64 min_entries = 2;
    */
   minEntries?: bigint | undefined;
 
   /**
-   * Maximum number of entries. 
+   * Maximum number of entries.
    *
    * @generated from field: optional uint64 max_entries = 3;
    */
@@ -1530,7 +1555,7 @@ export const Schema_Field_MapSchema: GenMessage<Schema_Field_Map> = /*@__PURE__*
 export type Schema_Field_Computed = Message<"schemapb.Schema.Field.Computed"> & {
   /**
    * CEL expression producing the value. Reads `root` (inputs + already
-   * computed values). Bound the same way as Rule expressions. 
+   * computed values). Bound the same way as Rule expressions.
    *
    * @generated from field: string expr = 1;
    */
@@ -1539,7 +1564,7 @@ export type Schema_Field_Computed = Message<"schemapb.Schema.Field.Computed"> & 
   /**
    * Result type, used to marshal the value back into the form as a
    * canonical Value variant. Optional: if unset the implementation
-   * infers the type from the type-checked expression. 
+   * infers the type from the type-checked expression.
    *
    * @generated from field: optional schemapb.Schema.Field.ResultType result = 2;
    */
@@ -1565,28 +1590,28 @@ export const Schema_Field_ComputedSchema: GenMessage<Schema_Field_Computed> = /*
  */
 export type Schema_Field_Rule = Message<"schemapb.Schema.Field.Rule"> & {
   /**
-   * CEL boolean expression; true means the value is valid. 
+   * CEL boolean expression; true means the value is valid.
    *
    * @generated from field: string expr = 1;
    */
   expr: string;
 
   /**
-   * Message shown to the user when expr is false. 
+   * Message shown to the user when expr is false.
    *
    * @generated from field: string message = 2;
    */
   message: string;
 
   /**
-   * Stable rule id, for mapping errors back to rules. 
+   * Stable rule id, for mapping errors back to rules.
    *
    * @generated from field: optional string id = 3;
    */
   id?: string | undefined;
 
   /**
-   * Severity; defaults to ERROR. 
+   * Severity; defaults to ERROR.
    *
    * @generated from field: optional schemapb.Schema.Field.Severity severity = 4;
    */
@@ -1609,14 +1634,14 @@ export const Schema_Field_RuleSchema: GenMessage<Schema_Field_Rule> = /*@__PURE_
  */
 export type Schema_Field_OneOf = Message<"schemapb.Schema.Field.OneOf"> & {
   /**
-   * Property name in the value object that selects the variant. 
+   * Property name in the value object that selects the variant.
    *
    * @generated from field: string discriminator = 1;
    */
   discriminator: string;
 
   /**
-   * Variant schemas keyed by the discriminator value. 
+   * Variant schemas keyed by the discriminator value.
    *
    * @generated from field: map<string, schemapb.Schema> variants = 2;
    */
@@ -1652,7 +1677,7 @@ export type Schema_Field_Ref = Message<"schemapb.Schema.Field.Ref"> & {
    */
   target: {
     /**
-     * Name of the def in the root schema's defs map. 
+     * Name of the def in the root schema's defs map.
      *
      * @generated from field: string name = 1;
      */
@@ -1660,7 +1685,7 @@ export type Schema_Field_Ref = Message<"schemapb.Schema.Field.Ref"> & {
     case: "name";
   } | {
     /**
-     * Identity of a registered schema (resolved via defs / Link). 
+     * Identity of a registered schema (resolved via defs / Link).
      *
      * @generated from field: schemapb.SchemaIdentity id = 2;
      */
@@ -1684,13 +1709,13 @@ export const Schema_Field_RefSchema: GenMessage<Schema_Field_Ref> = /*@__PURE__*
   messageDesc(file_schemapb_schema, 0, 0, 19);
 
 /**
- * ResultType is the value type a Computed expression yields. 
+ * ResultType is the value type a Computed expression yields.
  *
  * @generated from enum schemapb.Schema.Field.ResultType
  */
 export enum Schema_Field_ResultType {
   /**
-   * Unset: infer from the expression. 
+   * Unset: infer from the expression.
    *
    * @generated from enum value: RESULT_TYPE_UNSPECIFIED = 0;
    */
@@ -1737,7 +1762,7 @@ export enum Schema_Field_ResultType {
   BYTES = 8,
 
   /**
-   * Arbitrary Value: the expression result is stored as-is (dyn). 
+   * Arbitrary Value: the expression result is stored as-is (dyn).
    *
    * @generated from enum value: RESULT_TYPE_JSON = 9;
    */
@@ -1751,27 +1776,27 @@ export const Schema_Field_ResultTypeSchema: GenEnum<Schema_Field_ResultType> = /
   enumDesc(file_schemapb_schema, 0, 0, 0);
 
 /**
- * Severity of a failed rule. 
+ * Severity of a failed rule.
  *
  * @generated from enum schemapb.Schema.Field.Severity
  */
 export enum Schema_Field_Severity {
   /**
-   * Unset: treated as ERROR. 
+   * Unset: treated as ERROR.
    *
    * @generated from enum value: SEVERITY_UNSPECIFIED = 0;
    */
   UNSPECIFIED = 0,
 
   /**
-   * Blocks submit. 
+   * Blocks submit.
    *
    * @generated from enum value: SEVERITY_ERROR = 1;
    */
   ERROR = 1,
 
   /**
-   * Surfaced to the user but does not block submit. 
+   * Surfaced to the user but does not block submit.
    *
    * @generated from enum value: SEVERITY_WARNING = 2;
    */
@@ -1793,21 +1818,21 @@ export const Schema_Field_SeveritySchema: GenEnum<Schema_Field_Severity> = /*@__
  */
 export type SchemaIdentity = Message<"schemapb.SchemaIdentity"> & {
   /**
-   * Grouping namespace, e.g. a product or team. Optional. 
+   * Grouping namespace, e.g. a product or team. Optional.
    *
    * @generated from field: string namespace = 1;
    */
   namespace: string;
 
   /**
-   * Schema name, unique within its namespace. Required. 
+   * Schema name, unique within its namespace. Required.
    *
    * @generated from field: string name = 2;
    */
   name: string;
 
   /**
-   * Schema version, e.g. "v1" or a semver string. Optional. 
+   * Schema version, e.g. "v1" or a semver string. Optional.
    *
    * @generated from field: string version = 3;
    */

@@ -378,6 +378,11 @@ export enum ErrorCode {
   MULTIPLE_OF_VIOLATED = 17,
 
   /**
+   * @generated from enum value: ERROR_CODE_NOT_FINITE = 18;
+   */
+  NOT_FINITE = 18,
+
+  /**
    * String constraints. 
    *
    * @generated from enum value: ERROR_CODE_LEN_MISMATCH = 20;
@@ -493,6 +498,13 @@ export enum ErrorCode {
    * @generated from enum value: ERROR_CODE_UNKNOWN_REF = 72;
    */
   UNKNOWN_REF = 72,
+
+  /**
+   * The update mask is absent, empty or contains an invalid path.
+   *
+   * @generated from enum value: ERROR_CODE_INVALID_FIELD_MASK = 73;
+   */
+  INVALID_FIELD_MASK = 73,
 
   /**
    * CEL layer. 
