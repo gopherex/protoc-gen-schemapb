@@ -43,7 +43,7 @@ func TestGeneratePackage(t *testing.T) {
 		}
 
 		result := p.Response().GetFile()
-		if len(result) != 1 || result[0].GetName() != "r#type/v1/type.v1.schemapb.rs" {
+		if len(result) != 2 || result[0].GetName() != "r#type/v1/type.v1.schemapb.rs" {
 			t.Fatalf("expected a single companion for the package: %v", result)
 		}
 
@@ -113,7 +113,7 @@ func TestIgnoresUnselectedEditionFile(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if files := p.Response().GetFile(); len(files) != 1 || strings.Contains(files[0].GetContent(), "Unused") {
+	if files := p.Response().GetFile(); len(files) != 2 || strings.Contains(files[0].GetContent(), "Unused") {
 		t.Fatalf("the unselected descriptor must not emit a validator: %v", files)
 	}
 }
@@ -172,7 +172,7 @@ func TestAggregateContainsOnlyEmittedCompanions(t *testing.T) {
 	}
 
 	files := p.Response().GetFile()
-	if len(files) != 3 || files[2].GetName() != "schemapb.rs" {
+	if len(files) != 4 || files[2].GetName() != "schemapb.rs" {
 		t.Fatalf("expected two companions and the aggregate: %v", files)
 	}
 

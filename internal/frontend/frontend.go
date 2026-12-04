@@ -65,11 +65,28 @@ func New(plugin *protogen.Plugin) Frontend {
 type Result struct {
 	Schema   *schemapb.Schema
 	AnyTypes []*protogen.Message
+	Variants map[string]*schemapb.Schema
 }
 
 // Schema returns the compiled-and-checked schema of msg.
 func (fe Frontend) Schema(msg *protogen.Message) (Result, error) {
-	b := &builder{fe: fe, defs: map[string]*schemapb.Schema{}, anySeen: map[protoreflect.FullName]bool{}}
+	return fe.schema(msg, false)
+}
+
+// RuntimeSchema omits inferred source comments and interns the Any variant
+// definitions after validating the complete schema.
+func (fe Frontend) RuntimeSchema(msg *protogen.Message) (Result, error) {
+	return fe.schema(msg, true)
+}
+
+// CatalogLinkNamespace is the reserved identity namespace of an Any variant
+// reference in a Rust binary catalog. It is not a validator schema identity.
+const CatalogLinkNamespace = "\x00schemapb-catalog"
+
+func (fe Frontend) schema(msg *protogen.Message, compact bool) (Result, error) {
+	b := &builder{
+		fe: fe, defs: map[string]*schemapb.Schema{}, anySeen: map[protoreflect.FullName]bool{}, compact: compact,
+	}
 
 	root, err := b.message(msg)
 	if err != nil {
@@ -84,10 +101,29 @@ func (fe Frontend) Schema(msg *protogen.Message) (Result, error) {
 		return Result{}, fmt.Errorf("%s: %w", msg.Desc.FullName(), err)
 	}
 
-	return Result{Schema: root, AnyTypes: b.anyTypes}, nil
+	result := Result{Schema: root, AnyTypes: b.anyTypes}
+	if compact {
+		result.Variants = make(map[string]*schemapb.Schema, len(b.links))
+		for i := len(b.links) - 1; i >= 0; i-- {
+			link := b.links[i]
+			result.Variants[link.name] = link.variants[link.url]
+			link.variants[link.url] = &schemapb.Schema{
+				Id: &schemapb.SchemaIdentity{Namespace: CatalogLinkNamespace, Name: link.name},
+			}
+		}
+	}
+
+	return result, nil
+}
+
+type variantLink struct {
+	variants  map[string]*schemapb.Schema
+	url, name string
 }
 
 type builder struct {
+	compact  bool
+	links    []variantLink
 	fe       Frontend
 	defs     map[string]*schemapb.Schema
 	anyTypes []*protogen.Message
@@ -110,7 +146,7 @@ func (b *builder) message(msg *protogen.Message) (*schemapb.Schema, error) {
 		Templates:     opts.GetTemplates(),
 	}
 
-	if schema.Description == nil {
+	if schema.Description == nil && !b.compact {
 		schema.Description = comment(msg.Comments.Leading)
 	}
 
@@ -199,7 +235,7 @@ func (b *builder) field(field *protogen.Field) (*schemapb.Schema_Field, error) {
 		return nil, err
 	}
 
-	if out.Description == nil {
+	if out.Description == nil && !b.compact {
 		out.Description = comment(field.Comments.Leading)
 	}
 
@@ -298,7 +334,7 @@ func (b *builder) singular(field *protogen.Field, out *schemapb.Schema_Field) er
 
 	switch desc.Kind() {
 	case protoreflect.EnumKind:
-		return enumKind(field, out)
+		return b.enumKind(field, out)
 	case protoreflect.MessageKind, protoreflect.GroupKind:
 		return b.messageKind(field, out)
 	default:
@@ -372,7 +408,7 @@ func isScalar(f *schemapb.Schema_Field) bool {
 	}
 }
 
-func enumKind(field *protogen.Field, out *schemapb.Schema_Field) error {
+func (b *builder) enumKind(field *protogen.Field, out *schemapb.Schema_Field) error {
 	choice := &schemapb.Schema_Field_Choice{}
 
 	switch k := out.GetKind().(type) {
@@ -394,7 +430,7 @@ func enumKind(field *protogen.Field, out *schemapb.Schema_Field) error {
 		}
 
 		description := opts.GetDescription()
-		if description == "" {
+		if description == "" && !b.compact {
 			if c := comment(value.Comments.Leading); c != nil {
 				description = *c
 			}
@@ -478,12 +514,20 @@ func (b *builder) anyKind(field *protogen.Field, out *schemapb.Schema_Field) err
 			return invalid(field.Desc, fmt.Sprintf("Any type %q is not a message visible to this file", name))
 		}
 
+		url := "type.googleapis.com/" + name
+		if _, exists := union.GetVariants()[url]; exists {
+			continue
+		}
+
 		variant, err := b.message(msg)
 		if err != nil {
 			return err
 		}
 
-		union.Variants["type.googleapis.com/"+name] = variant
+		union.Variants[url] = variant
+		if b.compact {
+			b.links = append(b.links, variantLink{variants: union.GetVariants(), url: url, name: name})
+		}
 
 		if !b.anySeen[msg.Desc.FullName()] {
 			b.anySeen[msg.Desc.FullName()] = true
@@ -574,15 +618,14 @@ func (b *builder) def(msg *protogen.Message) error {
 		return nil
 	}
 
-	placeholder := &schemapb.Schema{}
-	b.defs[key] = placeholder
+	b.defs[key] = nil
 
 	schema, err := b.message(msg)
 	if err != nil {
 		return err
 	}
 
-	proto.Merge(placeholder, schema)
+	b.defs[key] = schema
 
 	return nil
 }
